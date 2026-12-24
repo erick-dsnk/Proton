@@ -1,0 +1,6 @@
+no-ci run 1: result: DriverEntry returned c000007a after 225 import calls
+no-ci run 2: result: DriverEntry returned c000007a after 225 import calls
+no-ci run 3: result: DriverEntry returned c000007a after 225 import calls
+ci run 1: result: DriverEntry returned c000007a after 2623 import calls
+ci run 2: result: DriverEntry returned c000007a after 2623 import calls
+ci run 3: result: DriverEntry returned c000007a after 2623 import calls

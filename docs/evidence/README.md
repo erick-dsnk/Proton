@@ -95,6 +95,32 @@ with all fork options off. `DriverEntry` returned the non-standard status
 and the build-fix diff are committed. The full logs contain account data and
 remain local.
 
+The [ring-0 initialisation record](2026-12-24-vgk-ring0-initialisation/README.md)
+continues that run with real implementations of what the driver calls. The
+entry point makes 2,623 calls, looks up `ci.dll` and `cng.sys` in the module
+list, resolves 245 exports by walking export tables itself, and returns
+`STATUS_PROCEDURE_NOT_FOUND` by its own report. The record lists what Wine
+lacks along that path. No Windows reference; no gate moved.
+
+The [ring-0 entry record](2026-12-24-vgk-ring0-entry/README.md) enters the
+same unmodified driver at CPL 0 in a minimal KVM guest. There the entry point
+does not return `0xD4494E49`: it reaches a kernel image through the processor
+control region, makes its first import call and starts ordinary
+initialisation. It returns `0xD4494E49` when that image cannot be found. No
+Windows reference; no gate moved.
+
+The [driver-entry inputs record](2026-12-24-vgk-driver-entry-inputs/README.md)
+narrows that result on a second host with a Wine-only x64 build, no Riot
+Client and no network. In seven fresh-prefix runs across three Wine source
+states the unmodified `vgk.sys` returns `0xD4494E49` again. Call tracing and an
+opt-in access watch show that, before it returns, the entry point calls no
+imported function and touches neither its `DRIVER_OBJECT`, its registry path,
+its loader entry nor the data exports it imports. Correcting the emulated
+32-bit shared-data read and two stubbed data exports does not change the
+result. The runner, the diagnostic Wine diff, run summaries and log excerpts
+are committed; the full logs remain local. The record does not establish what
+the driver checks.
+
 Use a dated Markdown record named `YYYY-MM-DD-short-experiment-name.md` for a
 new material result, or a dated directory when public logs and comparison
 artifacts accompany it. Copy the [experiment template](experiment-template.md),

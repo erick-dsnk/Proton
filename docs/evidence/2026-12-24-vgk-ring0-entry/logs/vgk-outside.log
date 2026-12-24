@@ -1,0 +1,26 @@
+kernel: 1668 export names from ntoskrnl.exports
+image: vgk.sys mapped at 0xfffff80010000000-0xfffff800167f2000 (preferred 0x140000000), entry image+0x61c213c, 124 function and 5 data imports
+kernel: synthetic ntoskrnl.exe at 0xfffff80000000000-0xfffff80000160000 with 1683 exports
+cpuid: leaf 1 ecx=f7f83203 (hypervisor bit 1), as reported by KVM
+entry: DriverEntry(0xffffa00000018000, 0xffffa0000001c000) at ring 0, cs=0x10, gs base 0xfffff80000220000
+watch: read 8 bytes at SharedUserData+0x320 (value 0x14675094) from image+0x64810a4
+watch: read 4 bytes at SharedUserData+0x4 (value 0x1000000) from image+0x64817f7
+watch: read 8 bytes at ProcessorControlRegion+0x18 (value 0xfffff80000220000) from image+0x624a9f4
+watch: read 8 bytes at ProcessorControlRegion+0x28 (value 0xffffa0000001e000) from image+0x6221971
+watch: read 8 bytes at LockArray+0x68 (value 0xffffa00000020030) from image+0x6263381
+call RtlPcToFileHeader(0xffffa00000020038, 0xfffff80007ffe8e0, 0xfffff800161c20c0, 0xfffff80016105000) from image+0x621518b
+watch: read 8 bytes at ProcessorControlRegion+0x18 (value 0xfffff80000220000) from image+0x6266310
+watch: read 8 bytes at ProcessorControlRegion+0x28 (value 0xffffa0000001e000) from image+0x624549b
+watch: read 8 bytes at LockArray+0x68 (value 0xffffa00000020030) from image+0x6219faa
+watch: write 4 bytes at LockTarget+0x3c (value 0x696e6930) from image+0x622f25d
+watch: read 8 bytes at ProcessorControlRegion+0x18 (value 0xfffff80000220000) from image+0x61d0b3e
+watch: read 8 bytes at ProcessorControlRegion+0x28 (value 0xffffa0000001e000) from image+0x623e5fe
+watch: read 8 bytes at LockArray+0x68 (value 0xffffa00000020030) from image+0x61d6f3d
+watch: write 4 bytes at LockTarget+0x38 (value 0xe0000135) from image+0x6249dd4
+result: DriverEntry returned d4494e49 after 1 import calls
+watched SharedUserData: 2 reads, 0 writes
+watched ProcessorControlRegion: 6 reads, 0 writes
+watched LockArray: 3 reads, 0 writes
+watched LockTarget: 0 reads, 2 writes
+kernel functions called: 1 of 1693 known names
+       1  RtlPcToFileHeader

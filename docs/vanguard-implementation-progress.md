@@ -4,6 +4,75 @@ This file tracks the open source Proton Vanguard compatibility effort after the 
 [`vanguard-linux-feasibility.md`](vanguard-linux-feasibility.md). It is a
 working register, not a claim of Vanguard or League compatibility.
 
+## Checkpoint — 24 December 2026: vgk.sys initialisation at ring 0
+
+The [ring-0 initialisation record](evidence/2026-12-24-vgk-ring0-initialisation/README.md)
+extends the standalone KVM tool with a scheduler, a sandboxed file backend,
+MDLs, synthetic `hal.dll`, `cng.sys` and `ci.dll` modules and about 90 real
+calls.
+
+- **Result.** `DriverEntry` runs 2,623 calls and returns `0xC000007A` after
+  logging its own error. It creates its log and boot-status files, starts a
+  trace thread, queries the module list, and resolves 245 exports itself.
+- **Failure points observed.** No `ci.dll` in the module list; any export
+  name missing; and a third cause after every name is found, with no call
+  into the host. The third is not established.
+- **Wine gaps on that path.** Invented `SystemModuleInformationEx` answer;
+  29 `ntoskrnl.exe` exports absent and 36 stubbed; six data exports declared
+  as function stubs; no `ci.dll`.
+- **Open.** No Windows reference. Nothing runs under Wine or Proton. No gate
+  moved.
+
+## Checkpoint — 24 December 2026: the vgk.sys entry point at ring 0
+
+The [ring-0 entry record](evidence/2026-12-24-vgk-ring0-entry/README.md) runs
+the unmodified driver outside Wine, at CPL 0 in kernel address space, in a
+minimal KVM guest with a synthetic `ntoskrnl.exe` image.
+
+- **Result.** The entry point does not return `0xD4494E49`. It reads
+  `gs:[0x18]`, `KPCR.LockArray` and entry 6 of that array, passes the pointer
+  to `RtlPcToFileHeader` (its first observed import call), parses the kernel
+  image's export directory itself, allocates pool, and reaches
+  `RtlDuplicateUnicodeString` and `ExSystemTimeToLocalTime`.
+- **Control.** With that pointer outside any image the entry returns
+  `0xD4494E49` with detail value `0xE0000135`.
+- **Meaning.** The early return under Wine is consistent with the missing
+  kernel execution context (inferred), not with a missing API. Emulating
+  single reads is not sufficient, because the driver takes export addresses
+  from a kernel image it locates itself.
+- **Open.** No Windows reference for the pointer's target. No exception
+  dispatch in the guest. Nothing runs under Wine or Proton. No gate moved.
+
+## Checkpoint — 24 December 2026: inputs used by the vgk.sys entry point
+
+The [driver-entry inputs record](evidence/2026-12-24-vgk-driver-entry-inputs/README.md)
+covers a second host (Fedora 44, kernel 7.2) with a Wine-only x64 build, all
+fork options off, a fresh prefix per run, no Riot Client and no network.
+
+- **Reproduction.** The unmodified Vanguard 1.19.1.18 `vgk.sys`, with the
+  frozen audit's hash, returns `0xD4494E49` from `DriverEntry` in 7 of 7 runs.
+  The two `KUSER_SHARED_DATA` reads fault at the image offsets recorded on
+  13 October.
+- **Wine fixes.** The zero-extension of emulated 32-bit shared-data reads and
+  real `KeNumberProcessors` / `MmHighestUserAddress` data exports are proposed
+  in [erick-dsnk/wine#3](https://github.com/erick-dsnk/wine/pull/3). They keep
+  the generic suite at its 21 baseline failures. They do not change the
+  driver's result.
+- **Calls.** With `+relay`, the entry point makes no call to any import,
+  implemented or not.
+- **Objects and data.** With an opt-in access watch, the entry point touches
+  neither its `DRIVER_OBJECT`, its registry path, its loader entry nor the
+  five data exports it imports. The same watch records 185 accesses by the
+  builtin `winebus` driver.
+- **Stage 3.** Unchanged: an observed early rejection. Stages 4–5 were not
+  reached. No gate moved.
+- **Conclusion.** No value that Wine supplies to the entry point was observed
+  to be used before the return. What remains observable to the driver is the
+  A1 execution model itself (CPL 3, lower-half addresses, the `gs` base,
+  unprivileged instructions). The record does not establish which of these
+  matters. A benign probe of those observables and a Windows reference are
+  the next steps.
+
 ## Checkpoint — 13 October 2026: first Proton build and vgk.sys entry
 
 The [first full Proton build and driver-entry record](evidence/2026-10-13-first-proton-build-and-vgk-entry/README.md)
