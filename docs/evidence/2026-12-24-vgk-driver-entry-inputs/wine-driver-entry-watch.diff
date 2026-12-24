@@ -1,0 +1,325 @@
+diff --git a/dlls/ntoskrnl.exe/instr.c b/dlls/ntoskrnl.exe/instr.c
+index 437ab7e..ae19522 100644
+--- a/dlls/ntoskrnl.exe/instr.c
++++ b/dlls/ntoskrnl.exe/instr.c
+@@ -475,6 +475,8 @@ LONG CALLBACK vectored_handler( EXCEPTION_POINTERS *ptrs )
+ 
+ WINE_DEFAULT_DEBUG_CHANNEL(int);
+ 
++extern LONG driver_entry_watch_handler( EXCEPTION_POINTERS *ptrs );
++
+ #define REX_B   1
+ #define REX_X   2
+ #define REX_R   4
+@@ -927,6 +929,9 @@ LONG CALLBACK vectored_handler( EXCEPTION_POINTERS *ptrs )
+     EXCEPTION_RECORD *record = ptrs->ExceptionRecord;
+     CONTEXT *context = ptrs->ContextRecord;
+ 
++    if (driver_entry_watch_handler( ptrs ) == EXCEPTION_CONTINUE_EXECUTION)
++        return EXCEPTION_CONTINUE_EXECUTION;
++
+     if (record->ExceptionCode == EXCEPTION_PRIV_INSTRUCTION ||
+         (record->ExceptionCode == EXCEPTION_ACCESS_VIOLATION &&
+          record->ExceptionInformation[0] == EXCEPTION_READ_FAULT))
+diff --git a/dlls/ntoskrnl.exe/ntoskrnl.c b/dlls/ntoskrnl.exe/ntoskrnl.c
+index 06749f4..979402b 100644
+--- a/dlls/ntoskrnl.exe/ntoskrnl.c
++++ b/dlls/ntoskrnl.exe/ntoskrnl.c
+@@ -43,8 +43,8 @@ BOOLEAN KdDebuggerEnabled = FALSE;
+ 
+ /* Data exports. Drivers read these through the import address, so they must be
+  * real variables: a function stub would be read as if it were the value. */
+-ULONG KeNumberProcessors = 1;  /* declared as CCHAR in the DDK; the kernel stores a ULONG */
+-void *MmHighestUserAddress = NULL;
++__attribute__((section(".wdata"))) ULONG KeNumberProcessors = 1;  /* declared as CCHAR in the DDK; the kernel stores a ULONG */
++__attribute__((section(".wdata"))) void *MmHighestUserAddress = NULL;
+ ULONG InitSafeBootMode = 0;
+ USHORT NtBuildNumber = 0;
+ 
+@@ -601,7 +601,7 @@ static struct _OBJECT_TYPE file_type = {
+     create_file_object
+ };
+ 
+-POBJECT_TYPE IoFileObjectType = &file_type;
++__attribute__((section(".wdata"))) POBJECT_TYPE IoFileObjectType = &file_type;
+ 
+ static void *create_file_object( HANDLE handle )
+ {
+@@ -3678,7 +3678,7 @@ static struct _OBJECT_TYPE thread_type =
+     create_thread_object
+ };
+ 
+-POBJECT_TYPE PsThreadType = &thread_type;
++__attribute__((section(".wdata"))) POBJECT_TYPE PsThreadType = &thread_type;
+ 
+ 
+ /***********************************************************************
+@@ -5161,6 +5161,226 @@ static HMODULE load_driver( const WCHAR *driver_name, const UNICODE_STRING *keyn
+ }
+ 
+ /* call the driver init entry point */
++/***********************************************************************
++ * DriverEntry access watch (diagnostic, opt-in, x86_64 only).
++ *
++ * With WINE_DRIVER_ENTRY_WATCH=<driver name>, DriverEntry receives copies of
++ * its DRIVER_OBJECT, registry path and loader entry that live on dedicated
++ * no-access pages. Every access faults, is recorded (which byte, read or
++ * write, from where), and is then let through with a single step. The result
++ * is printed when DriverEntry returns. Only the objects Wine supplies are
++ * observed; the driver image itself is neither read nor modified.
++ */
++#define WATCH_PAGE_SIZE 0x1000
++#define WATCH_BIAS      0x800   /* object offset in its page, so accesses below it show up too */
++
++enum { WATCH_DRIVER_OBJECT, WATCH_REGISTRY_PATH, WATCH_DRIVER_SECTION, WATCH_DATA_EXPORTS, WATCH_COUNT };
++#define WATCH_ALLOCATED WATCH_DATA_EXPORTS  /* regions below this are copies on their own pages */
++static const char * const watch_names[WATCH_COUNT] = { "DRIVER_OBJECT", "RegistryPath", "DriverSection", "DataExports" };
++
++struct watch_access
++{
++    int region;
++    int write;
++    int offset;
++    unsigned int count;
++    ULONG_PTR rip;
++};
++
++static struct
++{
++    BOOL active;
++    DWORD thread;
++    BYTE *page[WATCH_COUNT];
++    unsigned int pending;      /* mask of pages opened for the instruction being stepped */
++    struct watch_access log[2048];
++    unsigned int count, dropped, total;
++} watch;
++
++/* first byte of the protected page; for the data exports page[] is biased so offsets start at the section */
++static BYTE *watch_page_start( unsigned int i )
++{
++    return i == WATCH_DATA_EXPORTS ? watch.page[i] + WATCH_BIAS : watch.page[i];
++}
++
++LONG driver_entry_watch_handler( EXCEPTION_POINTERS *ptrs )
++{
++#ifdef __x86_64__
++    EXCEPTION_RECORD *rec = ptrs->ExceptionRecord;
++    CONTEXT *context = ptrs->ContextRecord;
++    unsigned int i, j;
++    BYTE *addr;
++    DWORD old;
++
++    if (!watch.active) return EXCEPTION_CONTINUE_SEARCH;
++
++    if (GetCurrentThreadId() != watch.thread)
++    {
++        /* another thread hit a watched page (the data exports are shared): retry until the watch ends */
++        if (rec->ExceptionCode != EXCEPTION_ACCESS_VIOLATION || rec->NumberParameters < 2)
++            return EXCEPTION_CONTINUE_SEARCH;
++        addr = (BYTE *)rec->ExceptionInformation[1];
++        for (i = 0; i < WATCH_COUNT; i++)
++            if (addr >= watch_page_start( i ) && addr < watch_page_start( i ) + WATCH_PAGE_SIZE) break;
++        if (i == WATCH_COUNT) return EXCEPTION_CONTINUE_SEARCH;
++        Sleep( 1 );
++        return EXCEPTION_CONTINUE_EXECUTION;
++    }
++
++    if (rec->ExceptionCode == EXCEPTION_SINGLE_STEP && watch.pending)
++    {
++        for (i = 0; i < WATCH_COUNT; i++)
++            if (watch.pending & (1u << i)) VirtualProtect( watch_page_start( i ), WATCH_PAGE_SIZE, PAGE_NOACCESS, &old );
++        watch.pending = 0;
++        context->EFlags &= ~0x100;
++        return EXCEPTION_CONTINUE_EXECUTION;
++    }
++
++    if (rec->ExceptionCode != EXCEPTION_ACCESS_VIOLATION || rec->NumberParameters < 2)
++        return EXCEPTION_CONTINUE_SEARCH;
++
++    addr = (BYTE *)rec->ExceptionInformation[1];
++    for (i = 0; i < WATCH_COUNT; i++)
++        if (addr >= watch_page_start( i ) && addr < watch_page_start( i ) + WATCH_PAGE_SIZE) break;
++    if (i == WATCH_COUNT) return EXCEPTION_CONTINUE_SEARCH;
++
++    watch.total++;
++    for (j = 0; j < watch.count; j++)
++    {
++        struct watch_access *a = &watch.log[j];
++        if (a->region == i && a->write == (rec->ExceptionInformation[0] != 0) &&
++            a->offset == (int)(addr - watch.page[i]) - WATCH_BIAS && a->rip == context->Rip)
++        {
++            a->count++;
++            break;
++        }
++    }
++    if (j == watch.count)
++    {
++        if (watch.count < ARRAY_SIZE(watch.log))
++        {
++            struct watch_access *a = &watch.log[watch.count++];
++            a->region = i;
++            a->write = rec->ExceptionInformation[0] != 0;
++            a->offset = (int)(addr - watch.page[i]) - WATCH_BIAS;
++            a->count = 1;
++            a->rip = context->Rip;
++        }
++        else watch.dropped++;
++    }
++
++    VirtualProtect( watch_page_start( i ), WATCH_PAGE_SIZE, PAGE_READWRITE, &old );
++    watch.pending |= 1u << i;
++    context->EFlags |= 0x100;
++    return EXCEPTION_CONTINUE_EXECUTION;
++#else
++    return EXCEPTION_CONTINUE_SEARCH;
++#endif
++}
++
++static BOOL driver_entry_watch_begin( const WCHAR *name, DRIVER_OBJECT **object, UNICODE_STRING **keyname )
++{
++    struct wine_driver *real = CONTAINING_RECORD( *object, struct wine_driver, driver_obj );
++    DRIVER_OBJECT *obj;
++    DRIVER_EXTENSION *ext;
++    UNICODE_STRING *key;
++    WCHAR buffer[64];
++    unsigned int i;
++    DWORD old;
++
++    if (!GetEnvironmentVariableW( L"WINE_DRIVER_ENTRY_WATCH", buffer, ARRAY_SIZE(buffer) )) return FALSE;
++    if (wcsicmp( buffer, name )) return FALSE;
++
++    memset( &watch, 0, sizeof(watch) );
++    for (i = 0; i < WATCH_ALLOCATED; i++)
++        if (!(watch.page[i] = VirtualAlloc( NULL, WATCH_PAGE_SIZE, MEM_COMMIT | MEM_RESERVE, PAGE_READWRITE )))
++            return FALSE;
++
++    /* the driver object and extension, preceded by Wine's object header */
++    obj = (DRIVER_OBJECT *)(watch.page[WATCH_DRIVER_OBJECT] + WATCH_BIAS);
++    memcpy( (BYTE *)obj - sizeof(struct object_header), (BYTE *)real - sizeof(struct object_header),
++            sizeof(struct object_header) + sizeof(real->driver_obj) + sizeof(real->driver_extension) );
++    ext = (DRIVER_EXTENSION *)(obj + 1);
++    obj->DriverExtension = ext;
++    ext->DriverObject = obj;
++
++    /* the registry path: UNICODE_STRING followed by its characters */
++    key = (UNICODE_STRING *)(watch.page[WATCH_REGISTRY_PATH] + WATCH_BIAS);
++    *key = **keyname;
++    key->Buffer = (WCHAR *)(key + 1);
++    memcpy( key->Buffer, (*keyname)->Buffer, min( (*keyname)->MaximumLength, 0x700 ) );
++    ext->ServiceKeyName = *key;
++
++    /* the loader entry */
++    memcpy( watch.page[WATCH_DRIVER_SECTION] + WATCH_BIAS, real->driver_obj.DriverSection,
++            sizeof(LDR_DATA_TABLE_ENTRY) );
++    obj->DriverSection = watch.page[WATCH_DRIVER_SECTION] + WATCH_BIAS;
++
++    /* the data exports live in their own section of this module; offsets are reported from its start */
++    watch.page[WATCH_DATA_EXPORTS] = (BYTE *)((ULONG_PTR)&KeNumberProcessors & ~(ULONG_PTR)(WATCH_PAGE_SIZE - 1)) - WATCH_BIAS;
++#define DATA_OFFSET(var) (int)((BYTE *)&var - watch.page[WATCH_DATA_EXPORTS] - WATCH_BIAS)
++    MESSAGE( "driver_entry_watch: DataExports: KeNumberProcessors+%#x MmHighestUserAddress+%#x IoFileObjectType+%#x "
++             "PsThreadType+%#x ExEventObjectType+%#x\n", DATA_OFFSET(KeNumberProcessors),
++             DATA_OFFSET(MmHighestUserAddress), DATA_OFFSET(IoFileObjectType), DATA_OFFSET(PsThreadType),
++             DATA_OFFSET(ExEventObjectType) );
++#undef DATA_OFFSET
++
++    MESSAGE( "driver_entry_watch: %s: DRIVER_OBJECT %p (real %p), RegistryPath %p, DriverSection %p, image %p-%p\n",
++             debugstr_w(name), obj, *object, key, obj->DriverSection, obj->DriverStart,
++             (char *)obj->DriverStart + obj->DriverSize );
++
++    *object = obj;
++    *keyname = key;
++    for (i = 0; i < WATCH_COUNT; i++) VirtualProtect( watch_page_start( i ), WATCH_PAGE_SIZE, PAGE_NOACCESS, &old );
++    watch.thread = GetCurrentThreadId();
++    watch.active = TRUE;
++    /* built-in control: this read must show up in the report as coming from outside the image */
++    if (!*(volatile ULONG *)&KeNumberProcessors) MESSAGE( "driver_entry_watch: no processors?\n" );
++    return TRUE;
++}
++
++static void driver_entry_watch_end( DRIVER_OBJECT *real, NTSTATUS status )
++{
++    DRIVER_OBJECT *obj = (DRIVER_OBJECT *)(watch.page[WATCH_DRIVER_OBJECT] + WATCH_BIAS);
++    ULONG_PTR start, size;
++    unsigned int i;
++    DWORD old;
++
++    watch.active = FALSE;
++    for (i = 0; i < WATCH_COUNT; i++) VirtualProtect( watch_page_start( i ), WATCH_PAGE_SIZE, PAGE_READWRITE, &old );
++    start = (ULONG_PTR)real->DriverStart;
++    size = real->DriverSize;
++
++    MESSAGE( "driver_entry_watch: DriverEntry returned %08lx; %u accesses, %u distinct, %u dropped\n",
++             status, watch.total, watch.count, watch.dropped );
++    for (i = 0; i < watch.count; i++)
++    {
++        const struct watch_access *a = &watch.log[i];
++        const BYTE *p = watch.page[a->region] + WATCH_BIAS + a->offset;
++        ULONG64 value = 0;
++
++        memcpy( &value, p, min( 8, watch_page_start( a->region ) + WATCH_PAGE_SIZE - p ) );
++        if (a->rip - start < size)
++            MESSAGE( "driver_entry_watch: %s%c%#x %s x%u from image+%#Ix now=%016I64x\n", watch_names[a->region],
++                     a->offset < 0 ? '-' : '+', abs( a->offset ), a->write ? "write" : "read", a->count, a->rip - start, value );
++        else
++            MESSAGE( "driver_entry_watch: %s%c%#x %s x%u from %p (outside image) now=%016I64x\n",
++                     watch_names[a->region], a->offset < 0 ? '-' : '+', abs( a->offset ), a->write ? "write" : "read", a->count,
++                     (void *)a->rip, value );
++    }
++
++    /* keep what the driver stored in its object */
++    real->Flags = obj->Flags;
++    real->DeviceObject = obj->DeviceObject;
++    real->FastIoDispatch = obj->FastIoDispatch;
++    real->DriverStartIo = obj->DriverStartIo;
++    real->DriverUnload = obj->DriverUnload;
++    memcpy( real->MajorFunction, obj->MajorFunction, sizeof(real->MajorFunction) );
++
++    /* a driver that loaded may still hold pointers to the copies */
++    if (status) for (i = 0; i < WATCH_ALLOCATED; i++) VirtualFree( watch.page[i], 0, MEM_RELEASE );
++}
++
+ static NTSTATUS WINAPI init_driver( DRIVER_OBJECT *driver_object, UNICODE_STRING *keyname )
+ {
+     unsigned int i;
+@@ -5203,7 +5423,14 @@ static NTSTATUS WINAPI init_driver( DRIVER_OBJECT *driver_object, UNICODE_STRING
+     TRACE_(relay)( "\1Call driver init %p (obj=%p,str=%s)\n",
+                    driver_object->DriverInit, driver_object, wine_dbgstr_w(keyname->Buffer) );
+ 
+-    status = driver_object->DriverInit( driver_object, keyname );
++    {
++        DRIVER_OBJECT *entry_object = driver_object;
++        UNICODE_STRING *entry_keyname = keyname;
++        BOOL watching = driver_entry_watch_begin( driver_name, &entry_object, &entry_keyname );
++
++        status = driver_object->DriverInit( entry_object, entry_keyname );
++        if (watching) driver_entry_watch_end( driver_object, status );
++    }
+ 
+     TRACE_(relay)( "\1Ret  driver init %p (obj=%p,str=%s) retval=%08lx\n",
+                    driver_object->DriverInit, driver_object, wine_dbgstr_w(keyname->Buffer), status );
+diff --git a/dlls/ntoskrnl.exe/ntoskrnl_private.h b/dlls/ntoskrnl.exe/ntoskrnl_private.h
+index 3ab8b51..5ed2bb6 100644
+--- a/dlls/ntoskrnl.exe/ntoskrnl_private.h
++++ b/dlls/ntoskrnl.exe/ntoskrnl_private.h
+@@ -110,6 +110,8 @@ struct wine_driver
+ 
+ void ObReferenceObject( void *obj );
+ 
++LONG driver_entry_watch_handler( EXCEPTION_POINTERS *ptrs );
++
+ void pnp_manager_start(void);
+ void pnp_manager_stop_driver( struct wine_driver *driver );
+ void pnp_manager_stop(void);
+diff --git a/dlls/ntoskrnl.exe/sync.c b/dlls/ntoskrnl.exe/sync.c
+index a7fc71d..af927a7 100644
+--- a/dlls/ntoskrnl.exe/sync.c
++++ b/dlls/ntoskrnl.exe/sync.c
+@@ -325,7 +325,7 @@ static struct _OBJECT_TYPE event_type = {
+     create_event_object
+ };
+ 
+-POBJECT_TYPE ExEventObjectType = &event_type;
++__attribute__((section(".wdata"))) POBJECT_TYPE ExEventObjectType = &event_type;
+ 
+ /***********************************************************************
+  *           IoCreateSynchronizationEvent (NTOSKRNL.EXE.@)

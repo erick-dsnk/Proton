@@ -1,0 +1,38 @@
+00ec:00fc:Call driver init 00000001064C213C (obj=000000000034E180,str=L"\\Registry\\Machine\\System\\CurrentControlSet\\Services\\vgk")
+00ec:00fc:warn:seh:dispatch_exception backtrace: --- Exception 0xc0000005.
+00ec:00fc:trace:seh:dispatch_exception code=c0000005 (EXCEPTION_ACCESS_VIOLATION) flags=0 addr=00000001067810A4
+00ec:00fc:trace:seh:dispatch_exception  info[0]=0000000000000000
+00ec:00fc:trace:seh:dispatch_exception  info[1]=FFFFF78000000320
+00ec:00fc:trace:seh:dispatch_exception rip=00000001067810a4 rsp=0000000000b1f140 rbp=aaac01aafffa5e11 eflags=00010202
+00ec:00fc:trace:seh:dispatch_exception rax=0000000000000000 rbx=601c042c97138440 rcx=fffff78000000320 rdx=0000000000000000
+00ec:00fc:trace:seh:dispatch_exception rsi=d4fd9cb601624329 rdi=1be35983282c69be  r8=d4fd9cb601624329  r9=8400a25040c01201
+00ec:00fc:trace:seh:dispatch_exception r10=e41ca67cd7d39641 r11=6b9d042e9f13a56c r12=fffff78000000004 r13=9462fbd160ec5a93
+00ec:00fc:trace:seh:dispatch_exception r14=0000000000000001 r15=bb50dd0d2ad465b4 mxcsr=00001f80 cs=0033 ss=002b
+00ec:00fc:trace:seh:call_vectored_handlers calling handler at 00006FFFFE1FD2A0 code=c0000005 flags=0
+00ec:00fc:trace:int:emulate_instruction USD offset 0x320 at 00000001067810A4.
+00ec:00fc:trace:int:vectored_handler next instruction rip=1067810a8
+00ec:00fc:trace:int:vectored_handler   rax=0000000000000000 rbx=601c042c97138440 rcx=fffff78000000320 rdx=0000000000000000
+00ec:00fc:trace:int:vectored_handler   rsi=d4fd9cb601624329 rdi=1be35983282c69be rbp=aaac01aafffa5e11 rsp=0000000000b1f140
+00ec:00fc:trace:int:vectored_handler    r8=00000000144bce1a  r9=8400a25040c01201 r10=e41ca67cd7d39641 r11=6b9d042e9f13a56c
+00ec:00fc:trace:int:vectored_handler   r12=fffff78000000004 r13=9462fbd160ec5a93 r14=0000000000000001 r15=bb50dd0d2ad465b4
+00ec:00fc:trace:seh:call_vectored_handlers handler at 00006FFFFE1FD2A0 returned ffffffff
+00ec:00fc:warn:seh:dispatch_exception backtrace: --- Exception 0xc0000005.
+00ec:00fc:trace:seh:dispatch_exception code=c0000005 (EXCEPTION_ACCESS_VIOLATION) flags=0 addr=00000001067817F7
+00ec:00fc:trace:seh:dispatch_exception  info[0]=0000000000000000
+00ec:00fc:trace:seh:dispatch_exception  info[1]=FFFFF78000000004
+00ec:00fc:trace:seh:dispatch_exception rip=00000001067817f7 rsp=0000000000b1f140 rbp=ffae0a27890a078a eflags=00010202
+00ec:00fc:trace:seh:dispatch_exception rax=0000000000b1f870 rbx=7eb4c6f8bbffffff rcx=0000000000b1f968 rdx=ffffffffff4e07a6
+00ec:00fc:trace:seh:dispatch_exception rsi=0000000000000001 rdi=00006fffffc5d9b4  r8=fffff78000000004  r9=814b3907474eb601
+00ec:00fc:trace:seh:dispatch_exception r10=0000000000000001 r11=0000000000000001 r12=0000000000000001 r13=170edb603d236c8c
+00ec:00fc:trace:seh:dispatch_exception r14=0000000000000003 r15=44af22f2d52b9a4b mxcsr=00001f80 cs=0033 ss=002b
+00ec:00fc:trace:seh:call_vectored_handlers calling handler at 00006FFFFE1FD2A0 code=c0000005 flags=0
+00ec:00fc:trace:int:emulate_instruction USD offset 0x4 at 00000001067817F7.
+00ec:00fc:trace:int:vectored_handler next instruction rip=1067817fa
+00ec:00fc:trace:int:vectored_handler   rax=0000000000b1f870 rbx=7eb4c6f8bbffffff rcx=0000000000b1f968 rdx=ffffffffff4e07a6
+00ec:00fc:trace:int:vectored_handler   rsi=0000000000000001 rdi=00006fffffc5d9b4 rbp=ffae0a27890a078a rsp=0000000000b1f140
+00ec:00fc:trace:int:vectored_handler    r8=fffff78000000004  r9=0000000001000000 r10=0000000000000001 r11=0000000000000001
+00ec:00fc:trace:int:vectored_handler   r12=0000000000000001 r13=170edb603d236c8c r14=0000000000000003 r15=44af22f2d52b9a4b
+00ec:00fc:trace:seh:call_vectored_handlers handler at 00006FFFFE1FD2A0 returned ffffffff
+00ec:00fc:Call KERNEL32.IsBadStringPtrW(0034e050,ffffffffffffffff) ret=6ffffe1f8e45
+00ec:00fc:Ret  KERNEL32.IsBadStringPtrW() retval=00000000 ret=6ffffe1f8e45
+00ec:00fc:Ret  driver init 00000001064C213C (obj=000000000034E180,str=L"\\Registry\\Machine\\System\\CurrentControlSet\\Services\\vgk") retval=d4494e49
