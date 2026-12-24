@@ -4,6 +4,25 @@ This file tracks the open source Proton Vanguard compatibility effort after the 
 [`vanguard-linux-feasibility.md`](vanguard-linux-feasibility.md). It is a
 working register, not a claim of Vanguard or League compatibility.
 
+## Checkpoint — 24 December 2026: vgk.sys initialisation at ring 0
+
+The [ring-0 initialisation record](evidence/2026-12-24-vgk-ring0-initialisation/README.md)
+extends the standalone KVM tool with a scheduler, a sandboxed file backend,
+MDLs, synthetic `hal.dll`, `cng.sys` and `ci.dll` modules and about 90 real
+calls.
+
+- **Result.** `DriverEntry` runs 2,623 calls and returns `0xC000007A` after
+  logging its own error. It creates its log and boot-status files, starts a
+  trace thread, queries the module list, and resolves 245 exports itself.
+- **Failure points observed.** No `ci.dll` in the module list; any export
+  name missing; and a third cause after every name is found, with no call
+  into the host. The third is not established.
+- **Wine gaps on that path.** Invented `SystemModuleInformationEx` answer;
+  29 `ntoskrnl.exe` exports absent and 36 stubbed; six data exports declared
+  as function stubs; no `ci.dll`.
+- **Open.** No Windows reference. Nothing runs under Wine or Proton. No gate
+  moved.
+
 ## Checkpoint — 24 December 2026: the vgk.sys entry point at ring 0
 
 The [ring-0 entry record](evidence/2026-12-24-vgk-ring0-entry/README.md) runs

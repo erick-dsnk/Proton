@@ -1,0 +1,80 @@
+module: 1668 export names for ntoskrnl.exe from ntoskrnl.exe.exports
+module: 29 export names for ntoskrnl.exe from ntoskrnl.exe.extra.exports
+module: 10 export names for ci.dll from ci.dll.exports
+module: 63 export names for cng.sys from cng.sys.exports
+module: 83 export names for hal.dll from hal.dll.exports
+module: synthetic ntoskrnl.exe at 0xfffff80000000000-0xfffff80000160000 with 1707 exports
+module: synthetic ci.dll at 0xfffff80001000000-0xfffff80001030000 with 10 exports
+module: synthetic cng.sys at 0xfffff80001100000-0xfffff80001130000 with 63 exports
+module: synthetic hal.dll at 0xfffff80001200000-0xfffff80001230000 with 83 exports
+call ZwQuerySystemInformation(0x4d, 0, 0, 0xfffff80007ffdbe8) from image+0x3041e9
+call ZwQuerySystemInformation(0x4d, 0xffffa000004de000, 0x642, 0xfffff80007ffdbe8) from image+0x3041e9
+watch: read 2 bytes at SystemInformation+0 (value 0x140) from image+0x5ee2118
+watch: read 8 bytes at SystemInformation+0x18 (value 0xfffff80000000000) from image+0x4ece275
+call ZwQuerySystemInformation(0x4d, 0, 0, 0xfffff80007ffdde8) from image+0x3041e9
+call ZwQuerySystemInformation(0x4d, 0xffffa000004e0000, 0x642, 0xfffff80007ffdde8) from image+0x3041e9
+watch: read 2 bytes at SystemInformation+0 (value 0x140) from image+0x5ee2118
+watch: read 2 bytes at SystemInformation+0x2e (value 0x15) from image+0xc5c928
+watch: read 1 bytes at SystemInformation+0x45 (value 0x6e) from image+0x28f2993
+watch: read 2 bytes at SystemInformation+0 (value 0x140) from image+0x4b6860a
+watch: read 2 bytes at SystemInformation+0x140 (value 0x140) from image+0x3304805
+watch: read 2 bytes at SystemInformation+0x16e (value 0x15) from image+0xc5c928
+watch: read 1 bytes at SystemInformation+0x185 (value 0x63) from image+0x28f2993
+watch: read 1 bytes at SystemInformation+0x186 (value 0x69) from image+0x28f2993
+watch: read 1 bytes at SystemInformation+0x187 (value 0x2e) from image+0x28f2993
+watch: read 1 bytes at SystemInformation+0x188 (value 0x64) from image+0x28f2993
+watch: read 1 bytes at SystemInformation+0x189 (value 0x6c) from image+0x28f2993
+watch: read 1 bytes at SystemInformation+0x18a (value 0x6c) from image+0x28f2993
+watch: read 1 bytes at SystemInformation+0x18b (value 0) from image+0x28f2993
+watch: read 8 bytes at SystemInformation+0x158 (value 0xfffff80001000000) from image+0x4ece275
+call ZwQuerySystemInformation(0x4d, 0, 0, 0xfffff80007ffdde8) from image+0x3041e9
+call ZwQuerySystemInformation(0x4d, 0xffffa000004e2000, 0x642, 0xfffff80007ffdde8) from image+0x3041e9
+watch: read 2 bytes at SystemInformation+0 (value 0x140) from image+0x5ee2118
+watch: read 2 bytes at SystemInformation+0x2e (value 0x15) from image+0xc5c928
+watch: read 1 bytes at SystemInformation+0x45 (value 0x6e) from image+0x28f2993
+watch: read 2 bytes at SystemInformation+0 (value 0x140) from image+0x4b6860a
+watch: read 2 bytes at SystemInformation+0x140 (value 0x140) from image+0x3304805
+watch: read 2 bytes at SystemInformation+0x16e (value 0x15) from image+0xc5c928
+watch: read 1 bytes at SystemInformation+0x185 (value 0x63) from image+0x28f2993
+watch: read 1 bytes at SystemInformation+0x186 (value 0x69) from image+0x28f2993
+watch: read 2 bytes at SystemInformation+0x140 (value 0x140) from image+0x4b6860a
+watch: read 2 bytes at SystemInformation+0x280 (value 0x140) from image+0x3304805
+watch: read 2 bytes at SystemInformation+0x2ae (value 0x1d) from image+0xc5c928
+watch: read 1 bytes at SystemInformation+0x2cd (value 0x63) from image+0x28f2993
+watch: read 1 bytes at SystemInformation+0x2ce (value 0x6e) from image+0x28f2993
+watch: read 1 bytes at SystemInformation+0x2cf (value 0x67) from image+0x28f2993
+watch: read 1 bytes at SystemInformation+0x2d0 (value 0x2e) from image+0x28f2993
+watch: read 1 bytes at SystemInformation+0x2d1 (value 0x73) from image+0x28f2993
+watch: read 1 bytes at SystemInformation+0x2d2 (value 0x79) from image+0x28f2993
+watch: read 1 bytes at SystemInformation+0x2d3 (value 0x73) from image+0x28f2993
+watch: read 1 bytes at SystemInformation+0x2d4 (value 0) from image+0x28f2993
+watch: read 8 bytes at SystemInformation+0x298 (value 0xfffff80001100000) from image+0x4ece275
+  strcmp("ZwQuerySystemInformation", "NtSetInformationThread")
+  strcmp("ZwQuerySystemInformation", "RtlSizeHeap")
+  strcmp("ZwQuerySystemInformation", "ZwQueryBootOptions")
+  strcmp("ZwQuerySystemInformation", "_swprintf")
+  strcmp("ZwQuerySystemInformation", "ZwSetIoCompletionEx")
+  strcmp("ZwQuerySystemInformation", "ZwReadFile")
+  strcmp("ZwQuerySystemInformation", "ZwQueryKey")
+  strcmp("ZwQuerySystemInformation", "ZwQuerySystemEnvironmentValueEx")
+  strcmp("ZwQuerySystemInformation", "ZwQueryTimerResolution")
+  strcmp("ZwQuerySystemInformation", "ZwQuerySystemInformation")
+watch: read export address of ZwQuerySystemInformation from image+0x1e40af
+  strcmp("ZwSetSystemInformation", "NtSetInformationThread")
+  strcmp("ZwSetSystemInformation", "RtlSizeHeap")
+  strcmp("ZwSetSystemInformation", "ZwQueryBootOptions")
+  strcmp("ZwSetSystemInformation", "_swprintf")
+  strcmp("ZwSetSystemInformation", "ZwSetIoCompletionEx")
+  strcmp("ZwSetSystemInformation", "_itoa")
+  strcmp("ZwSetSystemInformation", "ZwUnloadKey")
+  strcmp("ZwSetSystemInformation", "ZwSetValueKey")
+  strcmp("ZwSetSystemInformation", "ZwSetSystemTime")
+  strcmp("ZwSetSystemInformation", "ZwSetSecurityObject")
+  strcmp("ZwSetSystemInformation", "ZwSetSystemInformation")
+watch: read export address of ZwSetSystemInformation from image+0x1e40af
+  strcmp("NtReadFile", "NtQuerySystemInformation")
+result: DriverEntry returned c000007a after 2623 import calls
+watched SystemInformation: 2 reads, 202 writes
+watched SystemInformation: 14 reads, 202 writes
+watched SystemInformation: 20 reads, 202 writes
+       6  ZwQuerySystemInformation

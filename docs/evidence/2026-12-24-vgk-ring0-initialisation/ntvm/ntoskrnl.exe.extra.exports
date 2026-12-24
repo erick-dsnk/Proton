@@ -1,0 +1,32 @@
+# Exports that the driver under test asked for by name at run time and that the
+# Wine ntoskrnl.exe spec file does not list. One name per line. Each is a stub
+# that stops the run when called, unless ntvm implements it.
+KeSetActualBasePriorityThread
+KdChangeOption
+PsIsProtectedProcess
+PsGetCurrentProcessWow64Process
+PsGetThreadExitStatus
+FirstEntrySList
+ExTryToAcquireFastMutex
+ExAcquireSpinLockExclusive
+ExAcquireSpinLockShared
+ExReleaseSpinLockExclusive
+ExReleaseSpinLockShared
+ExAcquirePushLockExclusiveEx
+ExReleasePushLockExclusiveEx
+ExTryConvertSharedSpinLockExclusive
+KeIpiGenericCall
+CmRegisterCallbackEx
+SeRegisterImageVerificationCallback
+SeUnregisterImageVerificationCallback
+KeAcquireGuardedMutex
+KeReleaseGuardedMutex
+KeTryToAcquireGuardedMutex
+KeAcquireQueuedSpinLock
+KeReleaseQueuedSpinLock
+FsRtlQueryKernelEaFile
+FsRtlSetKernelEaFile
+ZwGetNextThread
+HalGetBusDataByOffset
+EtwEnableTrace
+PsIsProtectedProcessLight
