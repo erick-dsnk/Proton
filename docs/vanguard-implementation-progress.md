@@ -4,6 +4,26 @@ This file tracks the open source Proton Vanguard compatibility effort after the 
 [`vanguard-linux-feasibility.md`](vanguard-linux-feasibility.md). It is a
 working register, not a claim of Vanguard or League compatibility.
 
+## Checkpoint — 24 December 2026: the vgk.sys entry point at ring 0
+
+The [ring-0 entry record](evidence/2026-12-24-vgk-ring0-entry/README.md) runs
+the unmodified driver outside Wine, at CPL 0 in kernel address space, in a
+minimal KVM guest with a synthetic `ntoskrnl.exe` image.
+
+- **Result.** The entry point does not return `0xD4494E49`. It reads
+  `gs:[0x18]`, `KPCR.LockArray` and entry 6 of that array, passes the pointer
+  to `RtlPcToFileHeader` (its first observed import call), parses the kernel
+  image's export directory itself, allocates pool, and reaches
+  `RtlDuplicateUnicodeString` and `ExSystemTimeToLocalTime`.
+- **Control.** With that pointer outside any image the entry returns
+  `0xD4494E49` with detail value `0xE0000135`.
+- **Meaning.** The early return under Wine is consistent with the missing
+  kernel execution context (inferred), not with a missing API. Emulating
+  single reads is not sufficient, because the driver takes export addresses
+  from a kernel image it locates itself.
+- **Open.** No Windows reference for the pointer's target. No exception
+  dispatch in the guest. Nothing runs under Wine or Proton. No gate moved.
+
 ## Checkpoint — 24 December 2026: inputs used by the vgk.sys entry point
 
 The [driver-entry inputs record](evidence/2026-12-24-vgk-driver-entry-inputs/README.md)

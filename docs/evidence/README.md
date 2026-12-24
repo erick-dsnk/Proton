@@ -95,6 +95,13 @@ with all fork options off. `DriverEntry` returned the non-standard status
 and the build-fix diff are committed. The full logs contain account data and
 remain local.
 
+The [ring-0 entry record](2026-12-24-vgk-ring0-entry/README.md) enters the
+same unmodified driver at CPL 0 in a minimal KVM guest. There the entry point
+does not return `0xD4494E49`: it reaches a kernel image through the processor
+control region, makes its first import call and starts ordinary
+initialisation. It returns `0xD4494E49` when that image cannot be found. No
+Windows reference; no gate moved.
+
 The [driver-entry inputs record](2026-12-24-vgk-driver-entry-inputs/README.md)
 narrows that result on a second host with a Wine-only x64 build, no Riot
 Client and no network. In seven fresh-prefix runs across three Wine source
