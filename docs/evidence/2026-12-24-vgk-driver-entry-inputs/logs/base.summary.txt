@@ -1,0 +1,14 @@
+vgk.sys sha256: 8ba32cfbc4a07fd41a082344e23e312515ffafef0e568ba72e7d33e83b558f13
+wine source: 4961ec28ba2d8cc9d9f20e5bb69041c5e319634a
+unimplemented imports: 14
+exceptions in the driver-entry window (code, count):
+        2 dispatch_exception code=c0000005
+emulated shared-data reads:
+  emulate_instruction USD offset 0x320 at 00000001067810A4.
+  emulate_instruction USD offset 0x4 at 00000001067817F7.
+import calls made by the entry point (needs +relay; -1 = not traced):
+  -1
+00ec:00fc:err:ntoskrnl:ZwLoadDriver failed to create driver L"\\Registry\\Machine\\System\\CurrentControlSet\\Services\\vgk": d4494e49
+net_start_exit=1
+container_exit=0
+log sha256: 623675e52916048990ed59b437925fcf6ab89c5863284d4b3cfd33d667db02f9
