@@ -1,0 +1,26 @@
+0094:00a0:Call driver init 00006FFFFD501460 (obj=000000000034CE50,str=L"\\Registry\\Machine\\System\\CurrentControlSet\\Services\\winebus")
+0094:00a0:Call KERNEL32.IsBadStringPtrW(0034bac0,ffffffffffffffff) ret=6ffffd506b16
+0094:00a0:Ret  KERNEL32.IsBadStringPtrW() retval=00000000 ret=6ffffd506b16
+0094:00a0:Call KERNEL32.GetModuleHandleW(6ffffd50941c L"ntdll.dll") ret=6ffffd501761
+0094:00a0:Call ntdll.RtlInitUnicodeString(00b1f840,6ffffd50941c L"ntdll.dll") ret=6fffff39c50c
+0094:00a0:Ret  ntdll.RtlInitUnicodeString() retval=00000014 ret=6fffff39c50c
+0094:00a0:Call ntdll.LdrGetDllHandleEx(00000001,00000000,00000000,00b1f840,00b1f838) ret=6fffff39c529
+0094:00a0:Ret  ntdll.LdrGetDllHandleEx() retval=00000000 ret=6fffff39c529
+0094:00a0:Ret  KERNEL32.GetModuleHandleW() retval=6fffffbd0000 ret=6ffffd501761
+0094:00a0:Call KERNEL32.GetProcAddress(6fffffbd0000,6ffffd509430 "__wine_dbg_strdup") ret=6ffffd501771
+0094:00a0:Ret  KERNEL32.GetProcAddress() retval=6fffffc10a60 ret=6ffffd501771
+0094:00a0:Call KERNEL32.GetModuleHandleW(6ffffd50941c L"ntdll.dll") ret=6ffffd50166e
+0094:00a0:Call ntdll.RtlInitUnicodeString(00b1f950,6ffffd50941c L"ntdll.dll") ret=6fffff39c50c
+0094:00a0:Ret  ntdll.RtlInitUnicodeString() retval=00000014 ret=6fffff39c50c
+0094:00a0:Call ntdll.LdrGetDllHandleEx(00000001,00000000,00000000,00b1f950,00b1f948) ret=6fffff39c529
+0094:00a0:Ret  ntdll.LdrGetDllHandleEx() retval=00000000 ret=6fffff39c529
+0094:00a0:Ret  KERNEL32.GetModuleHandleW() retval=6fffffbd0000 ret=6ffffd50166e
+0094:00a0:Call KERNEL32.GetProcAddress(6fffffbd0000,6ffffd50948b "__wine_dbg_header") ret=6ffffd50167e
+0094:00a0:Ret  KERNEL32.GetProcAddress() retval=6fffffc10760 ret=6ffffd50167e
+0094:00a0:Call ntdll.NtQueryVirtualMemory(ffffffffffffffff,6ffffd500000,000003e8,6ffffd50d220,00000008,00000000) ret=6ffffd5017d7
+0094:00a0:Ret  ntdll.NtQueryVirtualMemory() retval=00000000 ret=6ffffd5017d7
+0094:00a0:Call ntdll.NtOpenKey(6ffffd50d088,000f003f,00b1fac0) ret=6ffffd5014d4
+0094:00a0:Ret  ntdll.NtOpenKey() retval=00000000 ret=6ffffd5014d4
+0094:00a0:Call KERNEL32.IsBadStringPtrW(0034bac0,ffffffffffffffff) ret=6ffffe1f8e45
+0094:00a0:Ret  KERNEL32.IsBadStringPtrW() retval=00000000 ret=6ffffe1f8e45
+0094:00a0:Ret  driver init 00006FFFFD501460 (obj=000000000034CE50,str=L"\\Registry\\Machine\\System\\CurrentControlSet\\Services\\winebus") retval=00000000

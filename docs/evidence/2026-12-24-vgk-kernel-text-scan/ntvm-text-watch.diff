@@ -1,0 +1,74 @@
+--- a/ntvm.c
++++ b/ntvm.c
+@@ -365,6 +365,7 @@
+ };
+ 
+ static struct module modules[MAX_MODULES];
++static int text_watch;
+ static unsigned int module_count;
+ 
+ static void load_export_names( const char *path, const char *dll );
+@@ -511,11 +512,15 @@
+ {
+     int kernel = m == &modules[0];
+     u64 data_base = m->data_next, data_size = kernel ? DATA_SIZE : 0x1000, stub_size = m->stub_end - m->stub_base;
+-    const struct { const char *name; u32 va, size, chars; } sections[3] =
++    /* Experiment (-x): the section named .text is a separate, watched, zero-filled range,
++     * and the stubs sit in a section of their own, so reads of ".text" are logged. */
++    int split = kernel && text_watch;
++    const struct { const char *name; u32 va, size, chars; } sections[4] =
+     {
+-        { ".text",  m->stub_base - m->base,   stub_size,      0x60000020 },
++        { ".text",  split ? 0x10000 : m->stub_base - m->base, split ? 0x8000 : stub_size, 0x60000020 },
+         { ".data",  data_base - m->base,      data_size,      0xc0000040 },
+         { ".edata", m->export_base - m->base, m->export_size, 0x40000040 },
++        { "STUBS",  m->stub_base - m->base,   stub_size,      0x60000020 },
+     };
+     u8 *hdr, *nt, *opt;
+     u64 q;
+@@ -529,12 +534,13 @@
+     else map_new( data_base, data_size, PTE_P | PTE_W | PTE_NX );
+     if (data_base + data_size < m->export_base)
+         map_new( data_base + data_size, m->export_base - data_base - data_size, PTE_P | PTE_NX );
++    if (split) map_obj( m->base + 0x10000, 0x8000, PTE_P | PTE_NX, "KernelTextSection" );
+ 
+     v = 0x5a4d;            memcpy( hdr, &v, 2 );
+     v = 0x80;              memcpy( hdr + 0x3c, &v, 4 );
+     v = 0x4550;            memcpy( nt, &v, 4 );
+     v = 0x8664;            memcpy( nt + 4, &v, 2 );
+-    v = 3;                 memcpy( nt + 6, &v, 2 );            /* NumberOfSections */
++    v = split ? 4 : 3;     memcpy( nt + 6, &v, 2 );            /* NumberOfSections */
+     v = 0xf0;              memcpy( nt + 20, &v, 2 );           /* SizeOfOptionalHeader */
+     v = kernel ? 0x22 : 0x2022; memcpy( nt + 22, &v, 2 );      /* executable, large address aware, DLL */
+     v = 0x20b;             memcpy( opt, &v, 2 );
+@@ -551,7 +557,7 @@
+     v = 16;                memcpy( opt + 108, &v, 4 );         /* NumberOfRvaAndSizes */
+     v = sections[2].va;    memcpy( opt + 112, &v, 4 );         /* export directory */
+     v = m->export_size;    memcpy( opt + 116, &v, 4 );
+-    for (i = 0; i < 3; i++)
++    for (i = 0; i < (split ? 4u : 3u); i++)
+     {
+         u8 *sec = opt + 0xf0 + i * 40;
+         strncpy( (char *)sec, sections[i].name, 8 );
+@@ -2428,11 +2434,11 @@
+ {
+     va_list ap;
+ 
+-    if (++watch_lines > 4000) return;
++    if (++watch_lines > 400000) return;
+     va_start( ap, fmt );
+     vprintf( fmt, ap );
+     va_end( ap );
+-    if (watch_lines == 4000) printf( "watch: further accesses are counted but not listed\n" );
++    if (watch_lines == 400000) printf( "watch: further accesses are counted but not listed\n" );
+     fflush( stdout );
+ }
+ 
+@@ -2531,6 +2537,7 @@
+         if (!strcmp( argv[i], "-q" )) verbose = 0;
+         else if (!strcmp( argv[i], "-v" )) verbose = 2;
+         else if (!strcmp( argv[i], "-w" )) watch_enabled = 1;
++        else if (!strcmp( argv[i], "-x" )) text_watch = watch_enabled = 1;
+         else if (!strcmp( argv[i], "-n" ) && i + 1 < argc) service = argv[++i];
+         else if (!strcmp( argv[i], "-l" ) && i + 1 < argc) lock_mode = atoi( argv[++i] );
+         else if (!strcmp( argv[i], "-r" ) && i + 1 < argc) sandbox_root = argv[++i];

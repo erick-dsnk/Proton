@@ -1,0 +1,9 @@
+mode 0 run 1: result: STOPPED at the first call that is not implemented: ntoskrnl.exe!ExSystemTimeToLocalTime, called from image+0x3b756d after 5 import calls
+mode 0 run 2: result: STOPPED at the first call that is not implemented: ntoskrnl.exe!ExSystemTimeToLocalTime, called from image+0x3b756d after 5 import calls
+mode 0 run 3: result: STOPPED at the first call that is not implemented: ntoskrnl.exe!ExSystemTimeToLocalTime, called from image+0x3b756d after 5 import calls
+mode 2 run 1: result: DriverEntry returned d4494e49 after 1 import calls
+mode 2 run 2: result: DriverEntry returned d4494e49 after 1 import calls
+mode 2 run 3: result: DriverEntry returned d4494e49 after 1 import calls
+mode 1 run 1: result: EXCEPTION 14 (#PF page fault) at image+0x622f256, error code 0x2
+mode 1 run 2: result: EXCEPTION 14 (#PF page fault) at image+0x622f256, error code 0x2
+mode 1 run 3: result: EXCEPTION 14 (#PF page fault) at image+0x622f256, error code 0x2

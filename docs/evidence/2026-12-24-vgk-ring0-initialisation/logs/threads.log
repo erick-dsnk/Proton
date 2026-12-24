@@ -1,0 +1,68 @@
+module: 1668 export names for ntoskrnl.exe from ntoskrnl.exe.exports
+module: 29 export names for ntoskrnl.exe from ntoskrnl.exe.extra.exports
+image: threads.sys mapped at 0xfffff80010000000-0xfffff80010007000 (preferred 0x140000000), entry image+0x1125, 12 function and 0 data imports
+module: synthetic ntoskrnl.exe at 0xfffff80000000000-0xfffff80000160000 with 1698 exports
+cpuid: leaf 1 ecx=f7f83203 (hypervisor bit 1), as reported by KVM
+entry: DriverEntry(0xffffa0000001a000, 0xffffa0000001e000) at ring 0, cs=0x10, gs base 0xfffff80000220000
+call KeInitializeEvent(0xfffff80010005080, 0x1, 0, 0) from image+0x116c
+call KeInitializeEvent(0xfffff80010005060, 0x1, 0, 0) from image+0x1180
+call PsCreateSystemThread(0xfffff80007ffefb8, 0x1fffff, 0, 0) from image+0x11ba
+  thread 12 created, start routine image+0x104f
+call DbgPrint(0xfffff80010002005, 0xfffff80010002013, 0xfffff8001000204c, 0) from image+0x104d
+  | ok   thread created: 0
+call KeWaitForSingleObject(0xfffff80010005060, 0, 0, 0) from image+0x120c
+call DbgPrint(0xfffff80010002005, 0xfffff80010002013, 0xfffff80010002018, 0x1234) from image+0x104d
+  | ok   worker got its context: 1234
+call PsGetCurrentThreadId(0xfffff80010002005, 0xfffff80010002013, 0xfffff80010002018, 0x1234) from image+0x1083
+call PsGetCurrentThreadId(0xfffff80010002005, 0xfffff80010002013, 0xfffff80010002018, 0x1234) from image+0x1088
+call DbgPrint(0xfffff80010002005, 0xfffff80010002013, 0xfffff8001000202f, 0xc) from image+0x104d
+  | ok   worker has its own thread id: c
+call KeWaitForSingleObject(0xfffff80010005080, 0, 0, 0) from image+0x10c8
+call DbgPrint(0xfffff80010002005, 0xfffff80010002013, 0xfffff80010002060, 0x102) from image+0x104d
+  | ok   wait times out while the worker is blocked: 102
+call DbgPrint(0xfffff80010002005, 0xfffff80010002013, 0xfffff80010002090, 0) from image+0x104d
+  | ok   worker has not passed its wait: 0
+call KeSetEvent(0xfffff80010005080, 0, 0, 0) from image+0x1262
+call KeWaitForSingleObject(0xfffff80010005060, 0, 0, 0) from image+0x1282
+call KeDelayExecutionThread(0, 0, 0xfffff800091fefd8, 0) from image+0x10e7
+call KeSetEvent(0xfffff80010005060, 0, 0, 0) from image+0x1109
+call PsTerminateSystemThread(0, 0, 0, 0) from image+0x1114
+  thread 12 ended
+call DbgPrint(0xfffff80010002005, 0xfffff80010002013, 0xfffff800100020b0, 0) from image+0x104d
+  | ok   wait is satisfied by the worker: 0
+call DbgPrint(0xfffff80010002005, 0xfffff80010002013, 0xfffff800100020d0, 0x2) from image+0x104d
+  | ok   worker ran its delay: 2
+call KeWaitForSingleObject(0xfffff80010005060, 0, 0, 0) from image+0x12d9
+call DbgPrint(0xfffff80010002005, 0xfffff80010002013, 0xfffff800100020e8, 0x102) from image+0x104d
+  | ok   synchronization event was reset by the wait: 102
+call ObReferenceObjectByHandle(0xffffffff80000100, 0x1fffff, 0, 0) from image+0x1322
+call DbgPrint(0xfffff80010002005, 0xfffff80010002013, 0xfffff80010002114, 0xffffa00000022000) from image+0x104d
+  | ok   thread object from handle: ffffa00000022000
+call KeWaitForSingleObject(0xffffa00000022000, 0, 0, 0) from image+0x1362
+call DbgPrint(0xfffff80010002005, 0xfffff80010002013, 0xfffff80010002130, 0) from image+0x104d
+  | ok   thread object is signalled when the thread ends: 0
+call ZwClose(0xffffffff80000100, 0xfffff80010002013, 0xfffff80010002130, 0) from image+0x1394
+call KeInitializeTimerEx(0xfffff80010005020, 0, 0xfffff80010002130, 0) from image+0x13a9
+call KeSetTimerEx(0xfffff80010005020, 0xfffffffffffb6c20, 0, 0) from image+0x13c5
+call KeWaitForSingleObject(0xfffff80010005020, 0, 0, 0) from image+0x13ec
+call DbgPrint(0xfffff80010002005, 0xfffff80010002013, 0xfffff80010002160, 0x102) from image+0x104d
+  | ok   timer is not signalled early: 102
+call KeWaitForSingleObject(0xfffff80010005020, 0, 0, 0) from image+0x1426
+call DbgPrint(0xfffff80010002005, 0xfffff80010002013, 0xfffff8001000217d, 0) from image+0x104d
+  | ok   timer becomes signalled: 0
+call DbgPrint(0xfffff80010002195, 0, 0xfffff8001000217d, 0) from image+0x1450
+  | threads: 0 checks failed
+result: DriverEntry returned 00000000 after 33 import calls
+kernel functions called: 12 of 1698 known names
+      13  DbgPrint
+       1  KeDelayExecutionThread
+       2  KeInitializeEvent
+       1  KeInitializeTimerEx
+       2  KeSetEvent
+       1  KeSetTimerEx
+       7  KeWaitForSingleObject
+       1  ObReferenceObjectByHandle
+       1  PsCreateSystemThread
+       2  PsGetCurrentThreadId
+       1  PsTerminateSystemThread
+       1  ZwClose

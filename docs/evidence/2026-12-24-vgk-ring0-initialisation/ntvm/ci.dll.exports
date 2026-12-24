@@ -1,0 +1,14 @@
+# Export names of ci.dll (Windows Code Integrity) as publicly known. Not taken
+# from a Windows reference and not from Wine, which has no ci.dll. Each is a
+# stub that stops the run when called: nothing here verifies a signature and
+# nothing reports one as verified.
+CiCheckSignedFile
+CiFindPageHashesInCatalog
+CiFindPageHashesInSignedFile
+CiFreePolicyInfo
+CiGetCertPublisherName
+CiGetPEInformation
+CiInitialize
+CiSetTrustedOriginClaimId
+CiValidateFileObject
+CiVerifyHashInCatalog

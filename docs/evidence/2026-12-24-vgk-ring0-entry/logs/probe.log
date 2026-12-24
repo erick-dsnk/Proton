@@ -1,0 +1,51 @@
+kernel: 1668 export names from ntoskrnl.exports
+image: probe.sys mapped at 0xfffff80010000000-0xfffff80010007000 (preferred 0x140000000), entry image+0x1047, 3 function and 2 data imports
+kernel: synthetic ntoskrnl.exe at 0xfffff80000000000-0xfffff80000160000 with 1669 exports
+cpuid: leaf 1 ecx=f7f83203 (hypervisor bit 1), as reported by KVM
+entry: DriverEntry(0xffffa00000018000, 0xffffa0000001c000) at ring 0, cs=0x10, gs base 0xfffff80000220000
+watch: read 8 bytes at KernelImageData+0xb0 (value 0x7ffffffeffff) from image+0x1062
+watch: read 8 bytes at ProcessorControlRegion+0x18 (value 0xfffff80000220000) from image+0x1070
+watch: read 1 bytes at KernelImageData+0x80 (value 0x1) from image+0x1090
+call DbgPrint(0xfffff80010002018, 0x7ffffffeffff, 0x1, 0x1) from image+0x10af
+  | probe: highest user address 00007FFFFFFEFFFF, processors 1, hypervisor bit 1, eflags 82
+call DbgPrint(0xfffff80010002005, 0xfffff80010002010, 0xfffff80010002068, 0x10) from image+0x1045
+  | ok   code segment has privilege level 0, cs: 0000000000000010
+call DbgPrint(0xfffff80010002005, 0xfffff80010002010, 0xfffff80010002090, 0x18) from image+0x1045
+  | ok   stack segment has privilege level 0, ss: 0000000000000018
+call DbgPrint(0xfffff80010002005, 0xfffff80010002010, 0xfffff800100020b8, 0xfffff80010001047) from image+0x1045
+  | ok   code is in system address space: FFFFF80010001047
+call DbgPrint(0xfffff80010002005, 0xfffff80010002010, 0xfffff800100020d8, 0xfffff80007ffefbc) from image+0x1045
+  | ok   stack is in system address space: FFFFF80007FFEFBC
+call DbgPrint(0xfffff80010002005, 0xfffff80010002010, 0xfffff80010002100, 0xffffa00000018000) from image+0x1045
+  | ok   driver object is in system address space: FFFFA00000018000
+call DbgPrint(0xfffff80010002005, 0xfffff80010002010, 0xfffff80010002130, 0xffffa0000001c000) from image+0x1045
+  | ok   registry path is in system address space: FFFFA0000001C000
+call ExAllocatePoolWithTag(0, 0x10, 0x626f7250, 0xffffa0000001c000) from image+0x115f
+call DbgPrint(0xfffff80010002005, 0xfffff80010002010, 0xfffff80010002160, 0xffffa00000020000) from image+0x1045
+  | ok   pool is in system address space: FFFFA00000020000
+call ExFreePoolWithTag(0xffffa00000020000, 0x626f7250, 0xfffff80010002160, 0xffffa00000020000) from image+0x118d
+call DbgPrint(0xfffff80010002005, 0xfffff80010002010, 0xfffff80010002180, 0xfffff80000001180) from image+0x1045
+  | ok   ntoskrnl.exe export is in system address space: FFFFF80000001180
+call DbgPrint(0xfffff80010002005, 0xfffff80010002010, 0xfffff800100021b0, 0xfffff80000220000) from image+0x1045
+  | ok   gs:[0x18] is in system address space: FFFFF80000220000
+watch: read 8 bytes at SharedUserData+0x320 (value 0x14674f58) from image+0x11ce
+watch: read 4 bytes at SharedUserData+0x4 (value 0x1000000) from image+0x11d8
+call DbgPrint(0xfffff800100021d8, 0x14674f58, 0x1000000, 0xfffff80000220000) from image+0x11e4
+  | probe: tick count 342314840, multiplier 1000000
+watch: rdmsr 0xc0000080 (value 0xd01) from image+0x11f4
+call DbgPrint(0xfffff80010002200, 0x80050033, 0x100000, 0x40620) from image+0x1208
+  | probe: cr0 0000000080050033 cr3 0000000000100000 cr4 0000000000040620 efer d01
+call DbgPrint(0xfffff80010002005, 0xfffff80010002010, 0xfffff80010002228, 0x80050033) from image+0x1045
+  | ok   cr0 has paging and protection enabled: 0000000080050033
+call DbgPrint(0xfffff80010002005, 0xfffff80010002010, 0xfffff80010002250, 0xd01) from image+0x1045
+  | ok   efer has long mode enabled and active: 0000000000000D01
+call DbgPrint(0xfffff80010002276, 0, 0xfffff80010002250, 0xd01) from image+0x1253
+  | probe: 0 checks failed
+result: DriverEntry returned 00000000 after 17 import calls
+watched KernelImageData: 2 reads, 0 writes
+watched SharedUserData: 2 reads, 0 writes
+watched ProcessorControlRegion: 1 reads, 0 writes
+kernel functions called: 3 of 1669 known names
+      15  DbgPrint
+       1  ExAllocatePoolWithTag
+       1  ExFreePoolWithTag

@@ -1,0 +1,18 @@
+LIBRARY ntoskrnl.exe
+EXPORTS
+DbgPrint
+ExAllocatePoolWithTag
+ExFreePoolWithTag
+MmHighestUserAddress DATA
+KeNumberProcessors DATA
+PsCreateSystemThread
+PsTerminateSystemThread
+KeInitializeEvent
+KeSetEvent
+KeWaitForSingleObject
+KeDelayExecutionThread
+KeInitializeTimerEx
+KeSetTimerEx
+ObReferenceObjectByHandle
+ZwClose
+PsGetCurrentThreadId

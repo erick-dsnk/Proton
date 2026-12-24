@@ -1,0 +1,673 @@
+module: 1668 export names for ntoskrnl.exe from ntoskrnl.exe.exports
+module: 1 export names for ntoskrnl.exe from ntoskrnl.exe.extra.exports
+module: 10 export names for ci.dll from ci.dll.exports
+module: 63 export names for cng.sys from cng.sys.exports
+module: 83 export names for hal.dll from hal.dll.exports
+image: vgk.sys mapped at 0xfffff80010000000-0xfffff800167f2000 (preferred 0x140000000), entry image+0x61c213c, 124 function and 5 data imports
+module: synthetic ntoskrnl.exe at 0xfffff80000000000-0xfffff80000160000 with 1684 exports
+module: synthetic ci.dll at 0xfffff80001000000-0xfffff80001030000 with 10 exports
+module: synthetic cng.sys at 0xfffff80001100000-0xfffff80001130000 with 63 exports
+module: synthetic hal.dll at 0xfffff80001200000-0xfffff80001230000 with 83 exports
+cpuid: leaf 1 ecx=f7f83203 (hypervisor bit 1), as reported by KVM
+entry: DriverEntry(0xffffa0000001a000, 0xffffa0000001e000) at ring 0, cs=0x10, gs base 0xfffff80000220000
+call RtlPcToFileHeader(0xfffff8000010ff38, 0xfffff80007ffe8e0, 0xfffff800161c20c0, 0xfffff80016105000) from image+0x621518b
+call ExAllocatePoolWithTag(0x200, 0x6100, 0x62757453, 0x78c0a42a6a945cce) from image+0x624ecfa
+call ExAllocatePoolWithTag(0x200, 0x1000, 0x62757453, 0xfffff78000000004) from image+0x61a0618
+call ExAllocatePoolWithTag(0x200, 0x150, 0x62757453, 0xffffa000000220e0) from image+0x624f47d
+call RtlDuplicateUnicodeString(0x3, 0xffffa0000001e000, 0xfffff8001018f9f0, 0) from image+0x3ef038
+call ExSystemTimeToLocalTime(0xfffff80007ffea60, 0xfffff80007ffea68, 0xfffff80007ffed30, 0) from image+0x3b756d
+call RtlTimeToTimeFields(0xfffff80007ffea68, 0xfffff80007ffea90, 0xfffff80007ffed30, 0) from image+0x300fe4
+call swprintf_s(0xfffff80007ffead0, 0x50, 0xfffff80007ffe680, 0x7ea) from image+0x1ba4f0
+  formatted: "2026-12-24_23-42-26"
+call ExAllocatePoolWithTag(0, 0x74, 0x656e6f4e, 0) from image+0x1bc257
+call swprintf_s(0xffffa00000030000, 0x39, 0xfffff80007ffeaa0, 0xfffff80007ffea80) from image+0x278907
+  formatted: "\??\C:\Windows\Logs\vgk_2026-12-24_23-42-26.log"
+call RtlInitUnicodeString(0xfffff80007ffec60, 0xffffa00000030000, 0xfffff80007ffeaa0, 0xfffff80007ffea80) from image+0x275c66
+call IoCreateFileEx(0xfffff80007ffec40, 0xc0000000, 0xfffff80007ffec70, 0xfffff80007ffec48) from image+0x26fb12
+  object name: \??\C:\Windows\Logs\
+  file: sandbox/C/Windows/Logs -> status c0000035
+call RtlInitUnicodeString(0xfffff80007ffec60, 0xffffa00000030000, 0xfffff80007ffec70, 0xfffff80007ffec48) from image+0x5212c8
+call IoCreateFileEx(0xfffff80010198940, 0xc0000000, 0xfffff80007ffec70, 0xfffff80007ffec48) from image+0x2e1b6f
+  object name: \??\C:\Windows\Logs\vgk_2026-12-24_23-42-26.log
+  file: sandbox/C/Windows/Logs/vgk_2026-12-24_23-42-26.log -> status 00000000 (created)
+call ZwWriteFile(0xffffffff80000100, 0, 0, 0) from image+0x5581f4
+call ZwFlushBuffersFile(0xffffffff80000100, 0xfffff80007ffe7c0, 0, 0) from image+0x401118
+call ExFreePoolWithTag(0xffffa00000030000, 0x656e6f4e, 0xfffff80010198a50, 0xce) from image+0xabe4
+call ExAllocatePoolWithTag(0, 0x7c, 0x656e6f4e, 0xfffff800101565c0) from image+0x1bc257
+call KeRegisterBugCheckReasonCallback(0xffffa00000032010, 0xfffff8001007d72c, 0x2, 0xfffff800101565c0) from image+0x323359
+call KeQueryActiveProcessorCountEx(0xffff, 0, 0x34, 0xfffff800101565c0) from image+0x130a93
+call ExAllocatePoolWithTag(0x600, 0x238, 0x72546756, 0xfffff800101565c0) from image+0x130ac2
+call ExAllocatePoolWithTag(0x600, 0x300, 0x72546756, 0xfffff800101565c0) from image+0x130af5
+call ExAllocatePoolWithTag(0x600, 0x1f0, 0x72546756, 0xfffff800101565c0) from image+0x130c16
+call ExAllocatePoolWithTag(0x600, 0x8, 0x72546756, 0xfffff800101565c0) from image+0x130d72
+call KeInitializeSpinLock(0xffffa00000038078, 0, 0xfffffffffffffff0, 0xffffa000000380d0) from image+0x130db5
+call KeInitializeEvent(0xffffa00000038108, 0, 0, 0xffffa000000380d0) from image+0x130f22
+call KeInitializeEvent(0xffffa00000038120, 0x1, 0, 0xffffa000000380d0) from image+0x130b80
+call KeInitializeTimerEx(0xffffa00000038138, 0x1, 0, 0xffffa000000380d0) from image+0x130b9e
+call ExAllocateCacheAwareRundownProtection(0x200, 0, 0, 0xffffa000000380d0) from image+0x13063a
+call ExAllocatePoolWithTag(0x600, 0x10000, 0x72546756, 0xffffa000000380d0) from image+0x1318d1
+call KeAcquireSpinLockRaiseToDpc(0xffffa00000038078, 0xffffa0000003e170, 0, 0xffffa0000003e150) from image+0x13184c
+call KeReleaseSpinLock(0xffffa00000038078, 0xffffa00000038000, 0xffffa00000038090, 0xffffa0000003e150) from image+0x131876
+call KeAcquireSpinLockRaiseToDpc(0xffffa00000038078, 0xffffa0000003e000, 0, 0xffffa0000003e150) from image+0x1323a6
+call KeReleaseSpinLock(0xffffa00000038078, 0xffffa0000003e000, 0xffffa0000003e160, 0xffffa0000003e100) from image+0x1323c5
+call ExAllocatePoolWithTag(0x600, 0x10000, 0x72546756, 0xffffa0000003e100) from image+0x1318d1
+call KeAcquireSpinLockRaiseToDpc(0xffffa00000038078, 0xffffa0000004f170, 0, 0xffffa0000004f150) from image+0x13184c
+call KeReleaseSpinLock(0xffffa00000038078, 0xffffa00000038000, 0xffffa0000003e000, 0xffffa0000004f150) from image+0x131876
+call KeAcquireSpinLockRaiseToDpc(0xffffa00000038078, 0xffffa0000004f000, 0, 0xffffa0000004f150) from image+0x1323a6
+call KeReleaseSpinLock(0xffffa00000038078, 0xffffa0000004f000, 0xffffa0000004f160, 0xffffa0000004f100) from image+0x1323c5
+call ExAllocatePoolWithTag(0x600, 0x10000, 0x72546756, 0xffffa0000004f100) from image+0x1318d1
+call KeAcquireSpinLockRaiseToDpc(0xffffa00000038078, 0xffffa00000060170, 0, 0xffffa00000060150) from image+0x13184c
+call KeReleaseSpinLock(0xffffa00000038078, 0xffffa00000038000, 0xffffa0000004f000, 0xffffa00000060150) from image+0x131876
+call KeAcquireSpinLockRaiseToDpc(0xffffa00000038078, 0xffffa00000060000, 0, 0xffffa00000060150) from image+0x1323a6
+call KeReleaseSpinLock(0xffffa00000038078, 0xffffa00000060000, 0xffffa00000060160, 0xffffa00000060100) from image+0x1323c5
+call ExAllocatePoolWithTag(0x600, 0x10000, 0x72546756, 0xffffa00000060100) from image+0x1318d1
+call KeAcquireSpinLockRaiseToDpc(0xffffa00000038078, 0xffffa00000071170, 0, 0xffffa00000071150) from image+0x13184c
+call KeReleaseSpinLock(0xffffa00000038078, 0xffffa00000038000, 0xffffa00000060000, 0xffffa00000071150) from image+0x131876
+call KeAcquireSpinLockRaiseToDpc(0xffffa00000038078, 0xffffa00000071000, 0, 0xffffa00000071150) from image+0x1323a6
+call KeReleaseSpinLock(0xffffa00000038078, 0xffffa00000071000, 0xffffa00000071160, 0xffffa00000071100) from image+0x1323c5
+call ExAllocatePoolWithTag(0x600, 0x10000, 0x72546756, 0xffffa00000071100) from image+0x1318d1
+call KeAcquireSpinLockRaiseToDpc(0xffffa00000038078, 0xffffa00000082170, 0, 0xffffa00000082150) from image+0x13184c
+call KeReleaseSpinLock(0xffffa00000038078, 0xffffa00000038000, 0xffffa00000071000, 0xffffa00000082150) from image+0x131876
+call KeAcquireSpinLockRaiseToDpc(0xffffa00000038078, 0xffffa00000082000, 0, 0xffffa00000082150) from image+0x1323a6
+call KeReleaseSpinLock(0xffffa00000038078, 0xffffa00000082000, 0xffffa00000082160, 0xffffa00000082100) from image+0x1323c5
+call ExAllocatePoolWithTag(0x600, 0x10000, 0x72546756, 0xffffa00000082100) from image+0x1318d1
+call KeAcquireSpinLockRaiseToDpc(0xffffa00000038078, 0xffffa00000093170, 0, 0xffffa00000093150) from image+0x13184c
+call KeReleaseSpinLock(0xffffa00000038078, 0xffffa00000038000, 0xffffa00000082000, 0xffffa00000093150) from image+0x131876
+call KeAcquireSpinLockRaiseToDpc(0xffffa00000038078, 0xffffa00000093000, 0, 0xffffa00000093150) from image+0x1323a6
+call KeReleaseSpinLock(0xffffa00000038078, 0xffffa00000093000, 0xffffa00000093160, 0xffffa00000093100) from image+0x1323c5
+call ExAllocatePoolWithTag(0x600, 0x10000, 0x72546756, 0xffffa00000093100) from image+0x1318d1
+call KeAcquireSpinLockRaiseToDpc(0xffffa00000038078, 0xffffa000000a4170, 0, 0xffffa000000a4150) from image+0x13184c
+call KeReleaseSpinLock(0xffffa00000038078, 0xffffa00000038000, 0xffffa00000093000, 0xffffa000000a4150) from image+0x131876
+call KeAcquireSpinLockRaiseToDpc(0xffffa00000038078, 0xffffa000000a4000, 0, 0xffffa000000a4150) from image+0x1323a6
+call KeReleaseSpinLock(0xffffa00000038078, 0xffffa000000a4000, 0xffffa000000a4160, 0xffffa000000a4100) from image+0x1323c5
+call ExAllocatePoolWithTag(0x600, 0x10000, 0x72546756, 0xffffa000000a4100) from image+0x1318d1
+call KeAcquireSpinLockRaiseToDpc(0xffffa00000038078, 0xffffa000000b5170, 0, 0xffffa000000b5150) from image+0x13184c
+call KeReleaseSpinLock(0xffffa00000038078, 0xffffa00000038000, 0xffffa000000a4000, 0xffffa000000b5150) from image+0x131876
+call KeAcquireSpinLockRaiseToDpc(0xffffa00000038078, 0xffffa000000b5000, 0, 0xffffa000000b5150) from image+0x1323a6
+call KeReleaseSpinLock(0xffffa00000038078, 0xffffa000000b5000, 0xffffa000000b5160, 0xffffa000000b5100) from image+0x1323c5
+call KeAcquireSpinLockRaiseToDpc(0xffffa00000038078, 0xffffa000000b5000, 0xffffa000000b5160, 0xffffa000000b5100) from image+0x132223
+call KeReleaseSpinLock(0xffffa00000038078, 0xffffa0000004f000, 0xffffa000000b5100, 0xffffa000000b5100) from image+0x13223d
+call KeSetTimerEx(0xffffa00000038138, 0xffffffffff676980, 0, 0) from image+0x131300
+call ExAllocatePoolWithTag(0x600, 0x3fd040, 0x72546756, 0x40) from image+0x131bc2
+call IoAllocateMdl(0xffffa000000c6000, 0x3fd040, 0, 0) from image+0x131bef
+call MmBuildMdlForNonPagedPool(0xffffa000004c5000, 0x3fd040, 0, 0) from image+0x131c14
+call PsCreateSystemThread(0xfffff80007ffecc8, 0x1fffff, 0xfffff80007ffec80, 0) from image+0x1316f9
+  thread 12 created, start routine image+0x13db00
+call ZwClose(0xffffffff80000104, 0x1fffff, 0xfffff80007ffec80, 0) from image+0x13170b
+call KeWaitForSingleObject(0xffffa00000038108, 0, 0, 0) from image+0x131729
+call MmGetSystemRoutineAddress(0xfffff800091fefe0, 0, 0, 0) from image+0x13db30
+  system routine KeSetActualBasePriorityThread -> found
+call KeSetActualBasePriorityThread(0xffffa000004c9000, 0xf, 0, 0) from image+0x13db4d
+call KeSetEvent(0xffffa00000038108, 0, 0, 0) from image+0x13db62
+call DbgPrintEx(0x4d, 0, 0xfffff80010156c20, 0) from image+0x13db92
+  | vgtrace[diag]: Worker logger=0 STARTED CollectionOn=1 FlushTimer=1000 FlushThreshold=0?
+call KeWaitForMultipleObjects(0x2, 0xfffff800091fef80, 0x1, 0) from image+0x131781
+call KeGetCurrentProcessorNumberEx(0, 0x70, 0xfffff80007ffec10, 0xfffff80007ffec00) from image+0x13de89
+call PsGetCurrentProcessId(0x1, 0, 0xfffff80007ffec00, 0xfffff80007ffec00) from image+0x131045
+call PsGetCurrentThreadId(0x1, 0, 0xfffff80007ffec00, 0xfffff80007ffec00) from image+0x13104d
+call RtlTimeToTimeFields(0xfffff80007ffe658, 0xfffff80007ffe6c0, 0xfffff800101598c0, 0xfffff800101565c0) from image+0x1ba859
+call swprintf_s(0xfffff80007ffe6f0, 0x50, 0xfffff80007ffe540, 0x7ea) from image+0x1ba4f0
+  formatted: "2026-12-24_23-42-26"
+call swprintf_s(0xfffff80007ffe6d0, 0x10, 0xfffff80007ffe590, 0x1000004a) from image+0x1ba79c
+  formatted: "1000004A"
+call ExAllocatePoolWithTag(0, 0x800, 0x656e6f4e, 0x1000004a) from image+0x1bc257
+call _vsnwprintf(0xffffa000004cc000, 0x7ff, 0xfffff800101598c0, 0xfffff80007ffe808) from image+0xe5c5f
+  formatted: "1.19.1-18+20261001.143443 ; Thu Oct  1 14:35:29 2026?"
+call ExAllocatePoolWithTag(0, 0xc8, 0x656e6f4e, 0xfffff80007ffe808) from image+0x1bc257
+call swprintf_s(0xffffa000004ce000, 0x63, 0xfffff80007ffe690, 0xfffff80007ffe6f0) from image+0x1bacf5
+  formatted: "[2026-12-24_23-42-26] [!] [1000004A]: 1.19.1-18+20261001.143443 ; Thu Oct  1 14:35:29 2026?"
+call KeAreAllApcsDisabled(0xffffa000004ce000, 0x63, 0xfffff80007ffe690, 0xfffff80007ffe6f0) from image+0x1bad67
+call KeGetCurrentIrql(0xffffa000004ce000, 0x63, 0xfffff80007ffe690, 0xfffff80007ffe6f0) from image+0x1bad7a
+call ExAllocatePoolWithTag(0, 0xbe, 0x656e6f4e, 0xfffff80007ffe6f0) from image+0x1bc257
+call ZwWriteFile(0xffffffff80000100, 0, 0, 0) from image+0x5581f4
+call ZwFlushBuffersFile(0xffffffff80000100, 0xfffff80007ffe480, 0, 0) from image+0x401118
+call ExFreePoolWithTag(0xffffa000004d0000, 0x656e6f4e, 0, 0) from image+0x1bc3b2
+call ExFreePoolWithTag(0xffffa000004ce000, 0x656e6f4e, 0, 0) from image+0xabe4
+call ExFreePoolWithTag(0xffffa000004cc000, 0x656e6f4e, 0, 0) from image+0xabe4
+call RtlTimeToTimeFields(0xfffff80007ffe658, 0xfffff80007ffe6c0, 0xfffff80010159950, 0xa) from image+0x1ba859
+call swprintf_s(0xfffff80007ffe6f0, 0x50, 0xfffff80007ffe540, 0x7ea) from image+0x1ba4f0
+  formatted: "2026-12-24_23-42-26"
+call swprintf_s(0xfffff80007ffe6d0, 0x10, 0xfffff80007ffe590, 0x1000004e) from image+0x1ba79c
+  formatted: "1000004E"
+call ExAllocatePoolWithTag(0, 0x800, 0x656e6f4e, 0x1000004e) from image+0x1bc257
+call _vsnwprintf(0xffffa000004d2000, 0x7ff, 0xfffff80010159950, 0xfffff80007ffe808) from image+0xe5c5f
+  formatted: "10 ; 0 ; 19045?"
+call ExAllocatePoolWithTag(0, 0x7c, 0x656e6f4e, 0xfffff80007ffe808) from image+0x1bc257
+call swprintf_s(0xffffa000004d4000, 0x3d, 0xfffff80007ffe690, 0xfffff80007ffe6f0) from image+0x1bacf5
+  formatted: "[2026-12-24_23-42-26] [!] [1000004E]: 10 ; 0 ; 19045?"
+call KeAreAllApcsDisabled(0xffffa000004d4000, 0x3d, 0xfffff80007ffe690, 0xfffff80007ffe6f0) from image+0x1bad67
+call KeGetCurrentIrql(0xffffa000004d4000, 0x3d, 0xfffff80007ffe690, 0xfffff80007ffe6f0) from image+0x1bad7a
+call ExAllocatePoolWithTag(0, 0x72, 0x656e6f4e, 0xfffff80007ffe6f0) from image+0x1bc257
+call ZwWriteFile(0xffffffff80000100, 0, 0, 0) from image+0x5581f4
+call ZwFlushBuffersFile(0xffffffff80000100, 0xfffff80007ffe480, 0, 0) from image+0x401118
+call ExFreePoolWithTag(0xffffa000004d6000, 0x656e6f4e, 0, 0) from image+0x1bc3b2
+call ExFreePoolWithTag(0xffffa000004d4000, 0x656e6f4e, 0, 0) from image+0xabe4
+call ExFreePoolWithTag(0xffffa000004d2000, 0x656e6f4e, 0, 0) from image+0xabe4
+call wcslen(0xfffff80007ffde80, 0xfffff80007ffe20a, 0, 0xfffff80007ffe1e0) from image+0x1e95f6
+call wcslen(0xfffff78000000030, 0x5c003f003f005c, 0x8, 0xfffff80007ffe1e0) from image+0x1e96e4
+call wcslen(0xfffff80007ffde90, 0xfffff78000000030, 0x14, 0xfffff80007ffe1e0) from image+0x1e98e8
+call IoCreateFileEx(0xfffff80007ffdfa8, 0xc0100080, 0xfffff80007ffdfd8, 0xfffff80007ffdfc0) from image+0x22c8ae
+  object name: \??\C:\Windows\vgkbootstatus.dat
+  file: sandbox/C/Windows/vgkbootstatus.dat -> status 00000000 (created)
+call ZwWriteFile(0xffffffff80000104, 0, 0, 0) from image+0x2983be
+call ZwFlushBuffersFile(0xffffffff80000104, 0xfffff80007ffe548, 0, 0) from image+0x3e7745
+call ZwClose(0xffffffff80000104, 0xfffff80007ffe5a8, 0, 0) from image+0x3f5043
+call RtlTimeToTimeFields(0xfffff80007ffe3f8, 0xfffff80007ffe460, 0xfffff80010159600, 0xa) from image+0x1ba859
+call swprintf_s(0xfffff80007ffe490, 0x50, 0xfffff80007ffe2e0, 0x7ea) from image+0x1ba4f0
+  formatted: "2026-12-24_23-42-26"
+call swprintf_s(0xfffff80007ffe470, 0x10, 0xfffff80007ffe330, 0x1000006d) from image+0x1ba79c
+  formatted: "1000006D"
+call ExAllocatePoolWithTag(0, 0x800, 0x656e6f4e, 0x1000006d) from image+0x1bc257
+call _vsnwprintf(0xffffa000004d8000, 0x7ff, 0xfffff80010159600, 0xfffff80007ffe5a8) from image+0xe5c5f
+  formatted: "?"
+call ExAllocatePoolWithTag(0, 0x60, 0x656e6f4e, 0xfffff80007ffe5a8) from image+0x1bc257
+call swprintf_s(0xffffa000004da000, 0x2f, 0xfffff80007ffe430, 0xfffff80007ffe490) from image+0x1bacf5
+  formatted: "[2026-12-24_23-42-26] [i] [1000006D]: ?"
+call KeAreAllApcsDisabled(0xffffa000004da000, 0x2f, 0xfffff80007ffe430, 0xfffff80007ffe490) from image+0x1bad67
+call KeGetCurrentIrql(0xffffa000004da000, 0x2f, 0xfffff80007ffe430, 0xfffff80007ffe490) from image+0x1bad7a
+call ExAllocatePoolWithTag(0, 0x56, 0x656e6f4e, 0xfffff80007ffe490) from image+0x1bc257
+call ZwWriteFile(0xffffffff80000100, 0, 0, 0) from image+0x5581f4
+call ZwFlushBuffersFile(0xffffffff80000100, 0xfffff80007ffe220, 0, 0) from image+0x401118
+call ExFreePoolWithTag(0xffffa000004dc000, 0x656e6f4e, 0, 0) from image+0x1bc3b2
+call ExFreePoolWithTag(0xffffa000004da000, 0x656e6f4e, 0, 0) from image+0xabe4
+call ExFreePoolWithTag(0xffffa000004d8000, 0x656e6f4e, 0, 0) from image+0xabe4
+call KeIpiGenericCall(0xfffff80010001984, 0, 0xfffff80010159950, 0xa) from image+0x43e272
+  KeIpiGenericCall routine returned 0
+call ZwQuerySystemInformation(0x4d, 0, 0, 0xfffff80007ffdbe8) from image+0x3041e9
+call ExAllocatePoolWithTag(0, 0x642, 0x656e6f4e, 0xfffff80007ffdbe8) from image+0x1bc257
+call ZwQuerySystemInformation(0x4d, 0xffffa000004de000, 0x642, 0xfffff80007ffdbe8) from image+0x3041e9
+call ExFreePoolWithTag(0xffffa000004de000, 0x656e6f4e, 0x642, 0xfffff80007ffdbe8) from image+0xabe4
+call ZwQuerySystemInformation(0x4d, 0, 0, 0xfffff80007ffdde8) from image+0x3041e9
+call ExAllocatePoolWithTag(0, 0x642, 0x656e6f4e, 0xfffff80007ffdde8) from image+0x1bc257
+call ZwQuerySystemInformation(0x4d, 0xffffa000004e0000, 0x642, 0xfffff80007ffdde8) from image+0x3041e9
+call ExFreePoolWithTag(0xffffa000004e0000, 0x656e6f4e, 0xffffa7fff84e2385, 0) from image+0xabe4
+call ZwQuerySystemInformation(0x4d, 0, 0, 0xfffff80007ffdde8) from image+0x3041e9
+call ExAllocatePoolWithTag(0, 0x642, 0x656e6f4e, 0xfffff80007ffdde8) from image+0x1bc257
+call ZwQuerySystemInformation(0x4d, 0xffffa000004e2000, 0x642, 0xfffff80007ffdde8) from image+0x3041e9
+call ExFreePoolWithTag(0xffffa000004e2000, 0x656e6f4e, 0xffffa7fff84e44cd, 0) from image+0xabe4
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011f971, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("KdDebuggerNotPresent", "NtSetVolumeInformationFile")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011d5bc, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("KdDebuggerNotPresent", "IoReadDiskSignature")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011e831, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("KdDebuggerNotPresent", "KeRemoveDeviceQueue")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011df54, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("KdDebuggerNotPresent", "KeAttachProcess")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011da8e, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("KdDebuggerNotPresent", "IoUnregisterFsRegistrationChange")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011dd08, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("KdDebuggerNotPresent", "IoWritePartitionTableEx")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011de06, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("KdDebuggerNotPresent", "Ke386CallBios")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011dd80, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("KdDebuggerNotPresent", "KdDebuggerNotPresent")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011f971, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("KdDebuggerEnabled", "NtSetVolumeInformationFile")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011d5bc, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("KdDebuggerEnabled", "IoReadDiskSignature")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011e831, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("KdDebuggerEnabled", "KeRemoveDeviceQueue")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011df54, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("KdDebuggerEnabled", "KeAttachProcess")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011da8e, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("KdDebuggerEnabled", "IoUnregisterFsRegistrationChange")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011dd08, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("KdDebuggerEnabled", "IoWritePartitionTableEx")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011de06, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("KdDebuggerEnabled", "Ke386CallBios")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011dd80, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("KdDebuggerEnabled", "KdDebuggerNotPresent")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011dd43, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("KdDebuggerEnabled", "IofCompleteRequest")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011dd56, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("KdDebuggerEnabled", "IopInvalidDeviceRequest")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011dd6e, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("KdDebuggerEnabled", "KdDebuggerEnabled")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011f971, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("KdEnteredDebugger", "NtSetVolumeInformationFile")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011d5bc, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("KdEnteredDebugger", "IoReadDiskSignature")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011e831, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("KdEnteredDebugger", "KeRemoveDeviceQueue")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011df54, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("KdEnteredDebugger", "KeAttachProcess")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011da8e, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("KdEnteredDebugger", "IoUnregisterFsRegistrationChange")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011dd08, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("KdEnteredDebugger", "IoWritePartitionTableEx")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011de06, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("KdEnteredDebugger", "Ke386CallBios")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011dd80, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("KdEnteredDebugger", "KdDebuggerNotPresent")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011ddb8, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("KdEnteredDebugger", "KdEnteredDebugger")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011f971, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("PsInitialSystemProcess", "NtSetVolumeInformationFile")
+call strcmp(0xfffff80007ffdde0, 0xfffff80000121e9e, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("PsInitialSystemProcess", "RtlStringFromGUID")
+call strcmp(0xfffff80007ffdde0, 0xfffff80000120ba4, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("PsInitialSystemProcess", "RtlCreateSecurityDescriptor")
+call strcmp(0xfffff80007ffdde0, 0xfffff80000120282, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("PsInitialSystemProcess", "PsGetThreadSessionId")
+call strcmp(0xfffff80007ffdde0, 0xfffff80000120769, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("PsInitialSystemProcess", "RtlAbsoluteToSelfRelativeSD")
+call strcmp(0xfffff80007ffdde0, 0xfffff800001204e5, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("PsInitialSystemProcess", "PsRevertThreadToSelf")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000012038d, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("PsInitialSystemProcess", "PsLookupThreadByThreadId")
+call strcmp(0xfffff80007ffdde0, 0xfffff800001202f5, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("PsInitialSystemProcess", "PsIsProcessBeingDebugged")
+call strcmp(0xfffff80007ffdde0, 0xfffff800001202bd, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("PsInitialSystemProcess", "PsGetVersion")
+call strcmp(0xfffff80007ffdde0, 0xfffff800001202ca, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("PsInitialSystemProcess", "PsImpersonateClient")
+call strcmp(0xfffff80007ffdde0, 0xfffff800001202de, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("PsInitialSystemProcess", "PsInitialSystemProcess")
+call strcmp(0xfffff80007ffde00, 0xfffff8000011f971, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("PsProcessType", "NtSetVolumeInformationFile")
+call strcmp(0xfffff80007ffde00, 0xfffff80000121e9e, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("PsProcessType", "RtlStringFromGUID")
+call strcmp(0xfffff80007ffde00, 0xfffff80000120ba4, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("PsProcessType", "RtlCreateSecurityDescriptor")
+call strcmp(0xfffff80007ffde00, 0xfffff80000120282, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("PsProcessType", "PsGetThreadSessionId")
+call strcmp(0xfffff80007ffde00, 0xfffff80000120769, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("PsProcessType", "RtlAbsoluteToSelfRelativeSD")
+call strcmp(0xfffff80007ffde00, 0xfffff800001204e5, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("PsProcessType", "PsRevertThreadToSelf")
+call strcmp(0xfffff80007ffde00, 0xfffff8000012038d, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("PsProcessType", "PsLookupThreadByThreadId")
+call strcmp(0xfffff80007ffde00, 0xfffff8000012042c, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("PsProcessType", "PsRemoveCreateThreadNotifyRoutine")
+call strcmp(0xfffff80007ffde00, 0xfffff800001203d2, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("PsProcessType", "PsReferencePrimaryToken")
+call strcmp(0xfffff80007ffde00, 0xfffff800001203a6, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("PsProcessType", "PsProcessType")
+call strcmp(0xfffff80007ffde00, 0xfffff8000011f971, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("PsThreadType", "NtSetVolumeInformationFile")
+call strcmp(0xfffff80007ffde00, 0xfffff80000121e9e, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("PsThreadType", "RtlStringFromGUID")
+call strcmp(0xfffff80007ffde00, 0xfffff80000120ba4, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("PsThreadType", "RtlCreateSecurityDescriptor")
+call strcmp(0xfffff80007ffde00, 0xfffff80000120282, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("PsThreadType", "PsGetThreadSessionId")
+call strcmp(0xfffff80007ffde00, 0xfffff80000120769, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("PsThreadType", "RtlAbsoluteToSelfRelativeSD")
+call strcmp(0xfffff80007ffde00, 0xfffff800001204e5, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("PsThreadType", "PsRevertThreadToSelf")
+call strcmp(0xfffff80007ffde00, 0xfffff80000120639, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("PsThreadType", "PsSetProcessWin32Process")
+call strcmp(0xfffff80007ffde00, 0xfffff800001206cd, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("PsThreadType", "PsThreadType")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011f971, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("IoDriverObjectType", "NtSetVolumeInformationFile")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011d5bc, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("IoDriverObjectType", "IoReadDiskSignature")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011c2fb, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("IoDriverObjectType", "FsRtlInitializeMcb")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011cca8, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("IoDriverObjectType", "IoBuildDeviceIoControlRequest")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011d100, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("IoDriverObjectType", "IoFreeMdl")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011ced6, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("IoDriverObjectType", "IoCreateStreamFileObjectLite")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011cfdb, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("IoDriverObjectType", "IoDeviceHandlerObjectSize")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011d074, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("IoDriverObjectType", "IoFastQueryNetworkAttributes")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011d022, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("IoDriverObjectType", "IoDisconnectInterrupt")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011d04b, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("IoDriverObjectType", "IoEnqueueIrp")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011d038, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("IoDriverObjectType", "IoDriverObjectType")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011f971, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("IoFileObjectType", "NtSetVolumeInformationFile")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011d5bc, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("IoFileObjectType", "IoReadDiskSignature")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011c2fb, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("IoFileObjectType", "FsRtlInitializeMcb")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011cca8, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("IoFileObjectType", "IoBuildDeviceIoControlRequest")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011d100, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("IoFileObjectType", "IoFreeMdl")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011ced6, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("IoFileObjectType", "IoCreateStreamFileObjectLite")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011cfdb, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("IoFileObjectType", "IoDeviceHandlerObjectSize")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011d074, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("IoFileObjectType", "IoFastQueryNetworkAttributes")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011d0b7, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("IoFileObjectType", "IoForwardIrpSynchronously")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011d091, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("IoFileObjectType", "IoFileObjectType")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011f971, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("MmSectionObjectType", "NtSetVolumeInformationFile")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011d5bc, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("MmSectionObjectType", "IoReadDiskSignature")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011e831, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("MmSectionObjectType", "KeRemoveDeviceQueue")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011f111, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("MmSectionObjectType", "MmIsNonPagedSystemAddressValid")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011f585, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("MmSectionObjectType", "NtAdjustPrivilegesToken")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011f36c, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("MmSectionObjectType", "MmRemovePhysicalMemory")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011f476, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("MmSectionObjectType", "MmUnmapReservedMapping")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011f3ee, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("MmSectionObjectType", "MmSizeOfMdl")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011f3ab, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("MmSectionObjectType", "MmSecureVirtualMemory")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011f383, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("MmSectionObjectType", "MmResetDriverPaging")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011f397, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("MmSectionObjectType", "MmSectionObjectType")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011f971, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("MmUserProbeAddress", "NtSetVolumeInformationFile")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011d5bc, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("MmUserProbeAddress", "IoReadDiskSignature")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011e831, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("MmUserProbeAddress", "KeRemoveDeviceQueue")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011f111, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("MmUserProbeAddress", "MmIsNonPagedSystemAddressValid")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011f585, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("MmUserProbeAddress", "NtAdjustPrivilegesToken")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011f36c, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("MmUserProbeAddress", "MmRemovePhysicalMemory")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011f476, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("MmUserProbeAddress", "MmUnmapReservedMapping")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011f514, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("MmUserProbeAddress", "NlsAnsiCodePage")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011f4bb, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("MmUserProbeAddress", "MmUnmapViewInSystemSpace")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011f4e9, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("MmUserProbeAddress", "MmUnsecureVirtualMemory")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011f501, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("MmUserProbeAddress", "MmUserProbeAddress")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011f971, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("HalPrivateDispatchTable", "NtSetVolumeInformationFile")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011d5bc, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("HalPrivateDispatchTable", "IoReadDiskSignature")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011c2fb, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("HalPrivateDispatchTable", "FsRtlInitializeMcb")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011cca8, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("HalPrivateDispatchTable", "IoBuildDeviceIoControlRequest")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011c807, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("HalPrivateDispatchTable", "FsRtlRemovePerFileObjectContext")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011ca5b, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("HalPrivateDispatchTable", "InbvSetTextColor")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011c932, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("HalPrivateDispatchTable", "HalExamineMBR")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011c9b1, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("HalPrivateDispatchTable", "InbvEnableBootDriver")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011c969, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("HalPrivateDispatchTable", "InbvAcquireDisplayOwnership")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011c940, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("HalPrivateDispatchTable", "HalPrivateDispatchTable")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011f971, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("ExCreateCallback", "NtSetVolumeInformationFile")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011d5bc, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("ExCreateCallback", "IoReadDiskSignature")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011c2fb, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("ExCreateCallback", "FsRtlInitializeMcb")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011b8c5, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("ExCreateCallback", "ExInterlockedExchangeUlong")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011b398, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("ExCreateCallback", "DbgPrompt")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011b636, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("ExCreateCallback", "ExDeletePagedLookasideList")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011b4de, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("ExCreateCallback", "ExAcquireSharedStarveExclusive")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011b583, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("ExCreateCallback", "ExAllocatePoolWithQuota")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011b5cc, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("ExCreateCallback", "ExAllocatePoolWithTagPriority")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011b609, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("ExCreateCallback", "ExCreateCallback")
+call strcmp(0xfffff80007ffde00, 0xfffff8000011f971, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("ExQueueWorkItem", "NtSetVolumeInformationFile")
+call strcmp(0xfffff80007ffde00, 0xfffff8000011d5bc, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("ExQueueWorkItem", "IoReadDiskSignature")
+call strcmp(0xfffff80007ffde00, 0xfffff8000011c2fb, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("ExQueueWorkItem", "FsRtlInitializeMcb")
+call strcmp(0xfffff80007ffde00, 0xfffff8000011b8c5, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("ExQueueWorkItem", "ExInterlockedExchangeUlong")
+call strcmp(0xfffff80007ffde00, 0xfffff8000011bde4, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("ExQueueWorkItem", "ExfReleasePushLock")
+call strcmp(0xfffff80007ffde00, 0xfffff8000011bb36, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("ExQueueWorkItem", "ExReleasePushLockExclusiveEx")
+call strcmp(0xfffff80007ffde00, 0xfffff8000011ba22, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("ExQueueWorkItem", "ExQueryDepthSList")
+call strcmp(0xfffff80007ffde00, 0xfffff8000011ba9d, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("ExQueueWorkItem", "ExRaiseHardError")
+call strcmp(0xfffff80007ffde00, 0xfffff8000011ba59, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("ExQueueWorkItem", "ExRaiseAccessViolation")
+call strcmp(0xfffff80007ffde00, 0xfffff8000011ba34, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("ExQueueWorkItem", "ExQueryPoolBlockSize")
+call strcmp(0xfffff80007ffde00, 0xfffff8000011ba49, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("ExQueueWorkItem", "ExQueueWorkItem")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011f971, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("IoAllocateWorkItem", "NtSetVolumeInformationFile")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011d5bc, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("IoAllocateWorkItem", "IoReadDiskSignature")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011c2fb, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("IoAllocateWorkItem", "FsRtlInitializeMcb")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011cca8, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("IoAllocateWorkItem", "IoBuildDeviceIoControlRequest")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011c807, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("IoAllocateWorkItem", "FsRtlRemovePerFileObjectContext")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011ca5b, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("IoAllocateWorkItem", "InbvSetTextColor")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011cb6b, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("IoAllocateWorkItem", "IoAllocateAdapterChannel")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011cc00, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("IoAllocateWorkItem", "IoAssignDriveLetters")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011cbb9, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("IoAllocateWorkItem", "IoAllocateErrorLogEntry")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011cbdf, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("IoAllocateWorkItem", "IoAllocateMdl")
+call strcmp(0xfffff80007ffdde0, 0xfffff8000011cbed, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("IoAllocateWorkItem", "IoAllocateWorkItem")
+call strcmp(0xfffff80007ffde00, 0xfffff8000011f971, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("IoFreeWorkItem", "NtSetVolumeInformationFile")
+call strcmp(0xfffff80007ffde00, 0xfffff8000011d5bc, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("IoFreeWorkItem", "IoReadDiskSignature")
+call strcmp(0xfffff80007ffde00, 0xfffff8000011c2fb, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("IoFreeWorkItem", "FsRtlInitializeMcb")
+call strcmp(0xfffff80007ffde00, 0xfffff8000011cca8, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("IoFreeWorkItem", "IoBuildDeviceIoControlRequest")
+call strcmp(0xfffff80007ffde00, 0xfffff8000011d100, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("IoFreeWorkItem", "IoFreeMdl")
+call strcmp(0xfffff80007ffde00, 0xfffff8000011d363, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("IoFreeWorkItem", "IoGetStackLimits")
+call strcmp(0xfffff80007ffde00, 0xfffff8000011d23c, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("IoFreeWorkItem", "IoGetDeviceProperty")
+call strcmp(0xfffff80007ffde00, 0xfffff8000011d183, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("IoFreeWorkItem", "IoGetConfigurationInformation")
+call strcmp(0xfffff80007ffde00, 0xfffff8000011d12d, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("IoFreeWorkItem", "IoGetAttachedDeviceReference")
+call strcmp(0xfffff80007ffde00, 0xfffff8000011d10a, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("IoFreeWorkItem", "IoFreeWorkItem")
+call strcmp(0xfffff80007ffde00, 0xfffff8000011f971, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("IoQueueWorkItem", "NtSetVolumeInformationFile")
+call strcmp(0xfffff80007ffde00, 0xfffff8000011d5bc, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("IoQueueWorkItem", "IoReadDiskSignature")
+call strcmp(0xfffff80007ffde00, 0xfffff8000011c2fb, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("IoQueueWorkItem", "FsRtlInitializeMcb")
+call strcmp(0xfffff80007ffde00, 0xfffff8000011cca8, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("IoQueueWorkItem", "IoBuildDeviceIoControlRequest")
+call strcmp(0xfffff80007ffde00, 0xfffff8000011d100, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("IoQueueWorkItem", "IoFreeMdl")
+call strcmp(0xfffff80007ffde00, 0xfffff8000011d363, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("IoQueueWorkItem", "IoGetStackLimits")
+call strcmp(0xfffff80007ffde00, 0xfffff8000011d475, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("IoQueueWorkItem", "IoIsWdmVersionAvailable")
+call strcmp(0xfffff80007ffde00, 0xfffff8000011d523, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("IoQueueWorkItem", "IoQueryFileDosDeviceName")
+call strcmp(0xfffff80007ffde00, 0xfffff8000011d56c, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("IoQueueWorkItem", "IoQueueThreadIrp")
+call strcmp(0xfffff80007ffde00, 0xfffff8000011d58d, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("IoQueueWorkItem", "IoRaiseHardError")
+call strcmp(0xfffff80007ffde00, 0xfffff8000011d57d, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("IoQueueWorkItem", "IoQueueWorkItem")
+call strcmp(0xfffff80007ffde00, 0xfffff8000011f971, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("KdChangeOption", "NtSetVolumeInformationFile")
+call strcmp(0xfffff80007ffde00, 0xfffff8000011d5bc, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("KdChangeOption", "IoReadDiskSignature")
+call strcmp(0xfffff80007ffde00, 0xfffff8000011e831, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("KdChangeOption", "KeRemoveDeviceQueue")
+call strcmp(0xfffff80007ffde00, 0xfffff8000011df54, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("KdChangeOption", "KeAttachProcess")
+call strcmp(0xfffff80007ffde00, 0xfffff8000011da8e, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("KdChangeOption", "IoUnregisterFsRegistrationChange")
+call strcmp(0xfffff80007ffde00, 0xfffff8000011dd08, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("KdChangeOption", "IoWritePartitionTableEx")
+call strcmp(0xfffff80007ffde00, 0xfffff8000011de06, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("KdChangeOption", "Ke386CallBios")
+call strcmp(0xfffff80007ffde00, 0xfffff8000011dd80, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("KdChangeOption", "KdDebuggerNotPresent")
+call strcmp(0xfffff80007ffde00, 0xfffff8000011dd43, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("KdChangeOption", "IofCompleteRequest")
+call strcmp(0xfffff80007ffde00, 0xfffff8000011dd56, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("KdChangeOption", "IopInvalidDeviceRequest")
+call strcmp(0xfffff80007ffde00, 0xfffff8000011dd6e, 0x110000, 0x7ffffffeffff) from image+0x1e401d
+  strcmp("KdChangeOption", "KdDebuggerEnabled")
+call RtlTimeToTimeFields(0xfffff80007ffe658, 0xfffff80007ffe6c0, 0xfffff80010159600, 0xa) from image+0x1ba859
+call swprintf_s(0xfffff80007ffe6f0, 0x50, 0xfffff80007ffe540, 0x7ea) from image+0x1ba4f0
+  formatted: "2026-12-24_23-42-26"
+call swprintf_s(0xfffff80007ffe6d0, 0x10, 0xfffff80007ffe590, 0xe00000b8) from image+0x1ba79c
+  formatted: "E00000B8"
+call ExAllocatePoolWithTag(0, 0x800, 0x656e6f4e, 0xe00000b8) from image+0x1bc257
+call _vsnwprintf(0xffffa000004e4000, 0x7ff, 0xfffff80010159600, 0xfffff80007ffe808) from image+0xe5c5f
+  formatted: "?"
+call ExAllocatePoolWithTag(0, 0x60, 0x656e6f4e, 0xfffff80007ffe808) from image+0x1bc257
+call swprintf_s(0xffffa000004e6000, 0x2f, 0xfffff80007ffe690, 0xfffff80007ffe6f0) from image+0x1bacf5
+  formatted: "[2026-12-24_23-42-26] [-] [E00000B8]: ?"
+call KeAreAllApcsDisabled(0xffffa000004e6000, 0x2f, 0xfffff80007ffe690, 0xfffff80007ffe6f0) from image+0x1bad67
+call KeGetCurrentIrql(0xffffa000004e6000, 0x2f, 0xfffff80007ffe690, 0xfffff80007ffe6f0) from image+0x1bad7a
+call ExAllocatePoolWithTag(0, 0x56, 0x656e6f4e, 0xfffff80007ffe6f0) from image+0x1bc257
+call ZwWriteFile(0xffffffff80000100, 0, 0, 0) from image+0x5581f4
+call ZwFlushBuffersFile(0xffffffff80000100, 0xfffff80007ffe480, 0, 0) from image+0x401118
+call ExFreePoolWithTag(0xffffa000004e8000, 0x656e6f4e, 0, 0) from image+0x1bc3b2
+call ExFreePoolWithTag(0xffffa000004e6000, 0x656e6f4e, 0, 0) from image+0xabe4
+call ExFreePoolWithTag(0xffffa000004e4000, 0x656e6f4e, 0, 0) from image+0xabe4
+call RtlTimeToTimeFields(0xfffff80007ffe928, 0xfffff80007ffe990, 0xfffff80010159988, 0xc000007a) from image+0x1ba859
+call swprintf_s(0xfffff80007ffe9c0, 0x50, 0xfffff80007ffe810, 0x7ea) from image+0x1ba4f0
+  formatted: "2026-12-24_23-42-26"
+call swprintf_s(0xfffff80007ffe9a0, 0x10, 0xfffff80007ffe860, 0xe0000050) from image+0x1ba79c
+  formatted: "E0000050"
+call ExAllocatePoolWithTag(0, 0x800, 0x656e6f4e, 0xe0000050) from image+0x1bc257
+call _vsnwprintf(0xffffa000004ea000, 0x7ff, 0xfffff80010159988, 0xfffff80007ffead8) from image+0xe5c5f
+  formatted: "C000007A?"
+call ExAllocatePoolWithTag(0, 0x70, 0x656e6f4e, 0xfffff80007ffead8) from image+0x1bc257
+call swprintf_s(0xffffa000004ec000, 0x37, 0xfffff80007ffe960, 0xfffff80007ffe9c0) from image+0x1bacf5
+  formatted: "[2026-12-24_23-42-26] [-] [E0000050]: C000007A?"
+call KeAreAllApcsDisabled(0xffffa000004ec000, 0x37, 0xfffff80007ffe960, 0xfffff80007ffe9c0) from image+0x1bad67
+call KeGetCurrentIrql(0xffffa000004ec000, 0x37, 0xfffff80007ffe960, 0xfffff80007ffe9c0) from image+0x1bad7a
+call ExAllocatePoolWithTag(0, 0x66, 0x656e6f4e, 0xfffff80007ffe9c0) from image+0x1bc257
+call ZwWriteFile(0xffffffff80000100, 0, 0, 0) from image+0x5581f4
+call ZwFlushBuffersFile(0xffffffff80000100, 0xfffff80007ffe750, 0, 0) from image+0x401118
+call ExFreePoolWithTag(0xffffa000004ee000, 0x656e6f4e, 0, 0) from image+0x1bc3b2
+call ExFreePoolWithTag(0xffffa000004ec000, 0x656e6f4e, 0, 0) from image+0xabe4
+call ExFreePoolWithTag(0xffffa000004ea000, 0x656e6f4e, 0, 0) from image+0xabe4
+call KeAcquireSpinLockRaiseToDpc(0xffffa00000038078, 0, 0xfffff80010159988, 0xc000007a) from image+0x131431
+call KeReleaseSpinLock(0xffffa00000038078, 0, 0xffffa000000381d8, 0xc000007a) from image+0x13147a
+call ExWaitForRundownProtectionReleaseCacheAware(0xffffa0000003c000, 0, 0xffffa000000381d8, 0xc000007a) from image+0x1314f2
+call ObReferenceObjectByPointer(0xffffa000004c9000, 0x100000, 0xffffa00000010000, 0) from image+0x131513
+call KeClearEvent(0xffffa00000038108, 0x100000, 0xffffa00000010000, 0) from image+0x131520
+call KeSetEvent(0xffffa00000038120, 0, 0, 0) from image+0x13152d
+call KeWaitForSingleObject(0xffffa00000038108, 0, 0, 0) from image+0x131552
+call DbgPrintEx(0x4d, 0, 0xfffff80010156b20, 0) from image+0x132530
+  | vgtrace[diag]: FlushActiveBuffers logger=0 FlushAll=0 Collected=0?
+call DbgPrintEx(0x4d, 0, 0xfffff80010156b20, 0) from image+0x132530
+  | vgtrace[diag]: FlushActiveBuffers logger=0 FlushAll=1 Collected=1?
+call ExAllocatePoolWithTag(0x600, 0x40, 0x72546756, 0x1) from image+0x131f8c
+call ExFreePoolWithTag(0xffffa000004f0000, 0x72546756, 0, 0) from image+0x1320df
+call KeAcquireSpinLockRaiseToDpc(0xffffa00000038078, 0xffffa0000003e000, 0, 0) from image+0x132742
+call KeReleaseSpinLock(0xffffa00000038078, 0xffffa0000003e000, 0xffffa000000381c0, 0xffffa000000381c0) from image+0x132773
+call DbgPrintEx(0x4d, 0, 0xfffff80010156d30, 0) from image+0x13292b
+  | vgtrace[diag]: FlushToRealtime logger=0 PUSHED slot=0 seq=1 payload=112 writeIdx=1 deliveredAfter=1 consumers=0
+call KeAcquireSpinLockRaiseToDpc(0xffffa00000038078, 0xffffa0000003e000, 0, 0) from image+0x1323a6
+call KeReleaseSpinLock(0xffffa00000038078, 0xffffa0000003e000, 0xffffa0000003e160, 0) from image+0x1323c5
+call KeSetTimerEx(0xffffa00000038138, 0xffffffffff676980, 0, 0) from image+0x131300
+call KeCancelTimer(0xffffa00000038138, 0xffffffffff676980, 0, 0) from image+0x13066a
+call KeSetEvent(0xffffa00000038108, 0, 0, 0) from image+0x13dc38
+call PsTerminateSystemThread(0, 0, 0, 0) from image+0x13dc40
+  thread 12 ended
+call KeWaitForSingleObject(0xffffa000004c9000, 0, 0, 0) from image+0x13156d
+call ObfDereferenceObject(0xffffa000004c9000, 0, 0, 0) from image+0x131577
+call KeAcquireSpinLockRaiseToDpc(0xffffa00000038078, 0x1, 0, 0xffffa00000034000) from image+0x132b5d
+call ExFreePoolWithTag(0xffffa0000003e000, 0x72546756, 0, 0xffffa00000034000) from image+0x132ae6
+call ExFreePoolWithTag(0xffffa0000004f000, 0x72546756, 0, 0xffffa00000034000) from image+0x132ae6
+call ExFreePoolWithTag(0xffffa00000060000, 0x72546756, 0, 0xffffa00000034000) from image+0x132ae6
+call ExFreePoolWithTag(0xffffa00000071000, 0x72546756, 0, 0xffffa00000034000) from image+0x132ae6
+call ExFreePoolWithTag(0xffffa00000082000, 0x72546756, 0, 0xffffa00000034000) from image+0x132ae6
+call ExFreePoolWithTag(0xffffa00000093000, 0x72546756, 0, 0xffffa00000034000) from image+0x132ae6
+call ExFreePoolWithTag(0xffffa000000a4000, 0x72546756, 0, 0xffffa00000034000) from image+0x132ae6
+call ExFreePoolWithTag(0xffffa000000b5000, 0x72546756, 0, 0xffffa00000034000) from image+0x132ae6
+call KeReleaseSpinLock(0xffffa00000038078, 0x72546700, 0, 0xffffa00000034000) from image+0x13158f
+call IoFreeMdl(0xffffa000004c5000, 0x72546700, 0, 0xffffa00000034000) from image+0x132a9b
+call ExFreePoolWithTag(0xffffa000000c6000, 0x72546756, 0, 0xffffa00000034000) from image+0x132ab6
+call ExFreeCacheAwareRundownProtection(0xffffa0000003c000, 0x72546756, 0, 0xffffa00000034000) from image+0x130a53
+call ExFreePoolWithTag(0xffffa0000003a000, 0x72546756, 0, 0xffffa00000034000) from image+0x131618
+call ExFreePoolWithTag(0xffffa00000038000, 0x72546756, 0, 0xffffa00000034000) from image+0x13163a
+call ExFreePoolWithTag(0xffffa00000036000, 0x72546756, 0, 0xffffa00000034000) from image+0x13139d
+call ExFreePoolWithTag(0xffffa00000034000, 0x72546756, 0, 0xffffa00000034000) from image+0x1313b3
+call ExFreePoolWithTag(0xffffa00000022000, 0x62757453, 0xffffa00000022000, 0x231c) from image+0x374757
+call ZwClose(0xffffffff80000100, 0xe0000050, 0xfffff80010159988, 0xc000007a) from image+0x46501c
+call RtlFreeUnicodeString(0xfffff8001018f9f0, 0xe0000050, 0xfffff80010159988, 0xc000007a) from image+0x32635d
+call KeDeregisterBugCheckReasonCallback(0xffffa00000032010, 0xe0000050, 0xfffff80010159988, 0xc000007a) from image+0x28a3db
+call ExFreePoolWithTag(0xffffa00000032000, 0x656e6f4e, 0x7c, 0xc000007a) from image+0x1bc3b2
+result: DriverEntry returned c000007a after 399 import calls
+kernel functions called: 50 of 1840 known names
+       4  DbgPrintEx
+      37  ExAllocatePoolWithTag
+      35  ExFreePoolWithTag
+       1  ExSystemTimeToLocalTime
+       1  IoAllocateMdl
+       3  IoCreateFileEx
+       1  IoFreeMdl
+      21  KeAcquireSpinLockRaiseToDpc
+       5  KeAreAllApcsDisabled
+       1  KeCancelTimer
+       1  KeClearEvent
+       1  KeDeregisterBugCheckReasonCallback
+       1  KeGetCurrentProcessorNumberEx
+       2  KeInitializeEvent
+       1  KeInitializeSpinLock
+       1  KeInitializeTimerEx
+       1  KeQueryActiveProcessorCountEx
+       1  KeRegisterBugCheckReasonCallback
+      21  KeReleaseSpinLock
+       3  KeSetEvent
+       2  KeSetTimerEx
+       1  KeWaitForMultipleObjects
+       3  KeWaitForSingleObject
+       1  MmBuildMdlForNonPagedPool
+       1  MmGetSystemRoutineAddress
+       1  ObReferenceObjectByPointer
+       1  ObfDereferenceObject
+       1  PsCreateSystemThread
+       1  PsGetCurrentProcessId
+       1  PsGetCurrentThreadId
+       1  PsTerminateSystemThread
+       1  RtlDuplicateUnicodeString
+       1  RtlFreeUnicodeString
+       2  RtlInitUnicodeString
+       1  RtlPcToFileHeader
+       6  RtlTimeToTimeFields
+       3  ZwClose
+       7  ZwFlushBuffersFile
+       6  ZwQuerySystemInformation
+       7  ZwWriteFile
+       5  _vsnwprintf
+     174  strcmp
+      17  swprintf_s
+       3  wcslen
+       1  KeSetActualBasePriorityThread
+       5  KeGetCurrentIrql
+       1  KeIpiGenericCall
+       1  ExAllocateCacheAwareRundownProtection
+       1  ExFreeCacheAwareRundownProtection
+       1  ExWaitForRundownProtectionReleaseCacheAware
