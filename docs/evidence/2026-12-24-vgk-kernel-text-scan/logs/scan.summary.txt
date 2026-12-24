@@ -1,0 +1,4 @@
+run 1: exit 1; 32755 one-byte reads of .text, offsets 0xd to 0x7fff, 1 reading address(es): image+0x1431f6 ; result: DriverEntry returned c000007a after 2623 import calls
+run 2: exit 1; 32755 one-byte reads of .text, offsets 0xd to 0x7fff, 1 reading address(es): image+0x1431f6 ; result: DriverEntry returned c000007a after 2623 import calls
+run 3: exit 1; 32755 one-byte reads of .text, offsets 0xd to 0x7fff, 1 reading address(es): image+0x1431f6 ; result: DriverEntry returned c000007a after 2623 import calls
+run 4: exit 1; 32755 one-byte reads of .text, offsets 0xd to 0x7fff, 1 reading address(es): image+0x1431f6 ; result: DriverEntry returned c000007a after 2623 import calls

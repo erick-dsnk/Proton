@@ -95,6 +95,12 @@ with all fork options off. `DriverEntry` returned the non-standard status
 and the build-fix diff are committed. The full logs contain account data and
 remain local.
 
+The [kernel `.text` scan record](2026-12-24-vgk-kernel-text-scan/README.md)
+explains the last failure of that run: after resolving its exports the driver
+reads the kernel image's `.text` section byte by byte, 32,755 reads, and
+reports an error when it finds nothing. The requirement is the content of the
+original kernel's code, not an API. No Windows reference; no gate moved.
+
 The [ring-0 initialisation record](2026-12-24-vgk-ring0-initialisation/README.md)
 continues that run with real implementations of what the driver calls. The
 entry point makes 2,623 calls, looks up `ci.dll` and `cng.sys` in the module

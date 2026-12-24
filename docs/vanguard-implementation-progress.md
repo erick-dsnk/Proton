@@ -4,6 +4,20 @@ This file tracks the open source Proton Vanguard compatibility effort after the 
 [`vanguard-linux-feasibility.md`](vanguard-linux-feasibility.md). It is a
 working register, not a claim of Vanguard or League compatibility.
 
+## Checkpoint — 24 December 2026: vgk.sys scans the kernel's `.text`
+
+The [kernel `.text` scan record](evidence/2026-12-24-vgk-kernel-text-scan/README.md)
+closes the open cause of the previous checkpoint.
+
+- **Result.** After its last export lookup the driver finds the section
+  named `.text` in the kernel image and reads it one byte at a time, start to
+  end (32,755 reads of a 32 KiB watched range, 4 of 4 runs), then logs
+  `[E00001AC]: 0` and returns `0xC000007A`.
+- **Meaning.** The driver depends on the content of the original kernel's
+  code section. Neither API coverage nor a kernel execution context supplies
+  that. What it searches for was not determined and was not probed.
+- **Open.** No Windows reference. No gate moved.
+
 ## Checkpoint — 24 December 2026: vgk.sys initialisation at ring 0
 
 The [ring-0 initialisation record](evidence/2026-12-24-vgk-ring0-initialisation/README.md)

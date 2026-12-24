@@ -1,0 +1,53 @@
+  strcmp("ObFindHandleForObject", "ObFindHandleForObject")
+watch: read 4 bytes at KernelExportDirectory+0x24 (value 0x119000) from image+0x1e4074
+watch: read 4 bytes at KernelExportDirectory+0x14 (value 0x6ab) from image+0x1e40a1
+watch: read export address of ObFindHandleForObject from image+0x1e40af
+watch: read 2 bytes at KernelImageHeaders+0 (value 0x5a4d) from image+0x109bc2
+watch: read 4 bytes at KernelImageHeaders+0x3c (value 0x80) from image+0x109bc7
+watch: read 4 bytes at KernelImageHeaders+0x80 (value 0x4550) from image+0x109be8
+watch: read 2 bytes at KernelImageHeaders+0x94 (value 0xf0) from image+0x1e9b78
+watch: read 2 bytes at KernelImageHeaders+0x86 (value 0x4) from image+0x1e9b92
+watch: read 8 bytes at KernelImageHeaders+0x188 (value 0x747865742e) from image+0x1e9bb4
+watch: read 4 bytes at KernelImageHeaders+0x194 (value 0x10000) from image+0x1e9bbd
+watch: read 4 bytes at KernelImageHeaders+0x190 (value 0x8000) from image+0x1e9bcf
+watch: read 1 bytes at KernelTextSection+0xd (value 0) from image+0x1431f6
+watch: read 1 bytes at KernelTextSection+0xe (value 0) from image+0x1431f6
+watch: read 1 bytes at KernelTextSection+0xf (value 0) from image+0x1431f6
+watch: read 1 bytes at KernelTextSection+0x10 (value 0) from image+0x1431f6
+watch: read 1 bytes at KernelTextSection+0x11 (value 0) from image+0x1431f6
+watch: read 1 bytes at KernelTextSection+0x12 (value 0) from image+0x1431f6
+watch: read 1 bytes at KernelTextSection+0x13 (value 0) from image+0x1431f6
+watch: read 1 bytes at KernelTextSection+0x14 (value 0) from image+0x1431f6
+[... 32744 lines omitted: one read per byte, consecutive offsets, all from the same address ...]
+watch: read 1 bytes at KernelTextSection+0x7ffd (value 0) from image+0x1431f6
+watch: read 1 bytes at KernelTextSection+0x7ffe (value 0) from image+0x1431f6
+watch: read 1 bytes at KernelTextSection+0x7fff (value 0) from image+0x1431f6
+watch: read 8 bytes at KernelImageHeaders+0x1b0 (value 0x617461642e) from image+0x1e9bb4
+watch: read 8 bytes at KernelImageHeaders+0x1d8 (value 0x61746164652e) from image+0x1e9bb4
+watch: read 8 bytes at KernelImageHeaders+0x200 (value 0x5342555453) from image+0x1e9bb4
+watch: read 8 bytes at SharedUserData+0x14 (value 0x1dd9401325c794e) from image+0x1ba842
+call RtlTimeToTimeFields(0xfffff80007ffdc98, 0xfffff80007ffdd00, 0xfffff800101599d0, 0) from image+0x1ba859
+call swprintf_s(0xfffff80007ffdd30, 0x50, 0xfffff80007ffdb80, 0x7ea) from image+0x1ba4f0
+  formatted: "2026-12-24_23-47-55"
+call swprintf_s(0xfffff80007ffdd10, 0x10, 0xfffff80007ffdbd0, 0xe00001ac) from image+0x1ba79c
+  formatted: "E00001AC"
+call ExAllocatePoolWithTag(0, 0x800, 0x656e6f4e, 0xe00001ac) from image+0x1bc257
+call _vsnwprintf(0xffffa000004e4000, 0x7ff, 0xfffff800101599d0, 0xfffff80007ffde48) from image+0xe5c5f
+  formatted: "0?"
+[...]
+result: DriverEntry returned c000007a after 2623 import calls
+watched KernelImageHeaders: 1704 reads, 0 writes
+watched KernelImageData: 254 reads, 34 writes
+watched KernelTextSection: 32755 reads, 0 writes
+watched SharedUserData: 38 reads, 0 writes
+watched ProcessorControlRegion: 71 reads, 0 writes
+watched DriverObject: 2 reads, 1 writes
+watched DriverSection: 1 reads, 0 writes
+watched LockArray: 35 reads, 0 writes
+watched KernelExportDirectory: 1541 reads, 0 writes
+watched KernelExportAddresses: 241 reads, 0 writes
+watched ci.dll export directory: 20 reads, 0 writes
+watched cng.sys export directory: 25 reads, 0 writes
+watched SystemInformation: 2 reads, 202 writes
+watched SystemInformation: 14 reads, 202 writes
+watched SystemInformation: 20 reads, 202 writes
